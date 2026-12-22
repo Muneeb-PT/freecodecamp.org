@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Workflow Survey</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1 id="title">Developer Workflow Survey</h1>
+    <p id="description">Help us understand how you code, collaborate, and build projects every day.</p>
+
+    <form id="survey-form">
+      <div class="form-group">
+        <label id="name-label" for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your full name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label id="email-label" for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email address"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label id="number-label" for="number">Years of Experience</label>
+        <input
+          type="number"
+          id="number"
+          name="experience"
+          min="0"
+          max="50"
+          placeholder="Enter years (0 - 50)"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="dropdown">Primary Role</label>
+        <select id="dropdown" name="role">
+          <option value="" disabled selected>Select your current role</option>
+          <option value="frontend">Frontend Developer</option>
+          <option value="backend">Backend Developer</option>
+          <option value="fullstack">Full-Stack Developer</option>
+          <option value="student">Student / Learner</option>
+        </select>
+      </div>
+
+      <fieldset class="form-group">
+        <legend>Preferred Work Environment</legend>
+        <label class="inline-label">
+          <input type="radio" name="environment" value="remote" checked />
+          Fully Remote
+        </label>
+        <label class="inline-label">
+          <input type="radio" name="environment" value="hybrid" />
+          Hybrid
+        </label>
+        <label class="inline-label">
+          <input type="radio" name="environment" value="onsite" />
+          On-site Office
+        </label>
+      </fieldset>
+
+      <fieldset class="form-group">
+        <legend>Technologies You Use Regularly (Select all that apply)</legend>
+        <label class="inline-label">
+          <input type="checkbox" name="tech" value="html-css" />
+          HTML &amp; CSS
+        </label>
+        <label class="inline-label">
+          <input type="checkbox" name="tech" value="javascript" />
+          JavaScript / TypeScript
+        </label>
+        <label class="inline-label">
+          <input type="checkbox" name="tech" value="python" />
+          Python
+        </label>
+        <label class="inline-label">
+          <input type="checkbox" name="tech" value="git" />
+          Git &amp; GitHub
+        </label>
+      </fieldset>
+
+      <div class="form-group">
+        <label for="comments">Additional Comments or Tool Recommendations</label>
+        <textarea
+          id="comments"
+          name="comments"
+          rows="4"
+          placeholder="Share any favorite tools, extensions, or tips..."
+        ></textarea>
+      </div>
+
+      <button type="submit" id="submit">Submit Survey</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f4f7f6;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #333333;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #444444;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 18px;
+  border: 2px solid #cccccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+/* Test 20: Style the first input field differently */
+input:first-of-type {
+  border-radius: 12px;
+  background-color: #fafafa;
+}
+
+/* Tests 13 & 14: Focus state for input and textarea in exact order */
+input:focus,
+textarea:focus {
+  border-color: #0066cc;
+  outline: none;
+}
+
+/* Test 11: Invalid state in exact order */
+input:invalid,
+select:invalid,
+textarea:invalid {
+  border-color: red;
+}
+
+/* Test 12: Valid state in exact order */
+input:valid,
+select:valid,
+textarea:valid {
+  border-color: green;
+}
+
+.radio-group {
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 18px;
+}
+
+.radio-group legend {
+  font-weight: bold;
+  color: #444444;
+  padding: 0 6px;
+}
+
+.radio-group input[type="radio"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #888888;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+.radio-group label {
+  display: inline-block;
+  margin-right: 16px;
+  margin-bottom: 0;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+/* Tests 16, 17, 18: Checked radio button styling */
+.radio-group input[type="radio"]:checked {
+  border-color: #0066cc;
+  background-color: #0066cc;
+  box-shadow: 0 0 5px rgba(0, 102, 204, 0.6);
+}
+
+/* Test 19: Change adjacent label text color when radio is checked */
+input[type="radio"]:checked + label {
+  color: #0066cc;
+  font-weight: bold;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #0066cc;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Test 15: Button hover state */
+button:hover {
+  background-color: #004c99;
+}
