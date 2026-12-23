@@ -108,11 +108,7 @@ function buildActivityCard(item, index) {
   codeButton.type = "button";
   codeButton.dataset.action = "code";
   codeButton.dataset.path = item.path;
-  const openLink = make("a", "open-link", "Open activity ↗");
-  openLink.href = path;
-  openLink.target = "_blank";
-  openLink.rel = "noopener noreferrer";
-  actions.append(codeButton, openLink);
+  actions.append(codeButton);
   card.append(actions);
   return { card, preview };
 }
