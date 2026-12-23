@@ -1,84 +1,22 @@
-const grid = document.querySelector("#activityGrid");
-const searchInput = document.querySelector("#searchInput");
-const emptyState = document.querySelector("#emptyState");
-const resultCount = document.querySelector("#resultCount");
-const sortSelect = document.querySelector("#sortSelect");
-let activities = [];
-let activeFilter = "All";
-
-const counts = (items) => {
-  const html = items.filter(x => x.category === "HTML5").length;
-  const css = items.filter(x => x.category === "CSS3").length;
-  const projects = items.filter(x => x.category === "Certification Projects").length;
-  document.querySelector("#htmlCount").textContent = html;
-  document.querySelector("#cssCount").textContent = css;
-  document.querySelector("#projectCount").textContent = projects;
-  document.querySelector("#totalCount").textContent = items.length;
-};
-
-function render() {
-  const term = searchInput.value.trim().toLowerCase();
-  let shown = activities.filter(item => {
-    const matchesFilter = activeFilter === "All" || item.category === activeFilter || item.type === activeFilter;
-    const matchesSearch = [item.title, item.category, item.type].join(" ").toLowerCase().includes(term);
-    return matchesFilter && matchesSearch;
-  });
-  shown.sort((a,b) => a.title.localeCompare(b.title));
-  if (sortSelect.value === "za") shown.reverse();
-
-  grid.innerHTML = shown.map((item,index) => {
-    const safeTitle = item.title.replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    const label = item.category === "Certification Projects" ? "Project" : item.type;
-    return `<article class="activity-card">
-      <div class="card-top"><span class="tag">${label}</span><span class="card-number">${String(index+1).padStart(2,"0")}</span></div>
-      <h3>${safeTitle}</h3>
-      <div class="card-bottom"><span>${item.category}</span><a class="open-link" href="${encodeURI(item.path)}" target="_blank" rel="noreferrer">Open files ↗</a></div>
-    </article>`;
-  }).join("");
-  emptyState.hidden = shown.length !== 0;
-  resultCount.textContent = `${shown.length} of ${activities.length} activities`;
-}
-
-async function init() {
-  try {
-    const response = await fetch("data/activities.json");
-    if (!response.ok) throw new Error(`Catalogue request failed: ${response.status}`);
-    activities = await response.json();
-    counts(activities);
-    render();
-  } catch (error) {
-    grid.innerHTML = '<p class="loading-state">The activity catalogue could not be loaded. Run the site through a local server (not by opening the HTML file directly), then refresh.</p>';
-    console.error(error);
-  }
-}
-
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    activeFilter = button.dataset.filter;
-    document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
-    render();
-  });
-});
-searchInput.addEventListener("input", render);
-sortSelect.addEventListener("change", render);
-document.querySelector("#themeToggle").addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  localStorage.setItem("archive-theme", document.body.classList.contains("dark") ? "dark" : "light");
-});
-if (localStorage.getItem("archive-theme") === "dark") document.body.classList.add("dark");
-const menuToggle = document.querySelector("#menuToggle");
-const sideNav = document.querySelector("#sideNav");
-menuToggle.addEventListener("click", () => {
-  const isOpen = sideNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
-sideNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  sideNav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded","false");
-}));
-document.addEventListener("keydown", event => {
-  if (event.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) {
-    event.preventDefault(); searchInput.focus();
-  }
-});
-init();
+const grid=document.querySelector("#activityGrid"),searchInput=document.querySelector("#searchInput"),emptyState=document.querySelector("#emptyState"),resultCount=document.querySelector("#resultCount"),sortSelect=document.querySelector("#sortSelect"),learningGrid=document.querySelector("#learningGrid"),dialog=document.querySelector("#workDialog");
+let activities=[],notes=[],activeFilter="All",currentCode="";
+const aliases={form:["survey","input","validation","email","contact"],layout:["grid","flexbox","flex","columns","rows","cards"],responsive:["mobile","media query","breakpoint","viewport"],animation:["transition","transform","keyframes"],table:["tables","tabular"],accessibility:["semantic","aria","keyboard","screen reader"],image:["picture","photo","alt"],navigation:["nav","menu"],box:["padding","margin","border"],html:["markup","element","tag"],css:["stylesheet","style","selector"],project:["certification","tribute","landing","documentation"]};
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const distance=(a,b)=>{let r=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,r[j]+1,r[j-1]+(a[i-1]===b[j-1]?0:1));r=n;}return r[b.length];};
+function score(item,q){if(!q)return 1;const title=norm(item.title),all=norm([item.title,item.category,item.type,item.path].join(" ")),parts=norm(q).split(" ").filter(Boolean);let points=title===norm(q)?100:title.includes(norm(q))?60:all.includes(norm(q))?30:0;for(const word of parts){let ok=all.includes(word)||(aliases[word]||[]).some(a=>all.includes(norm(a)))||(word.length>3&&title.split(" ").some(p=>distance(word,p)<=1));if(!ok)return 0;points+=title.includes(word)?18:9;}return points;}
+function render(){let q=searchInput.value.trim(),f=activeFilter.toLowerCase();let shown=activities.map(x=>({...x,rank:score(x,q)})).filter(x=>(activeFilter==="All"||x.category.toLowerCase()===f||x.type.toLowerCase()===f)&&(!q||x.rank)).sort((a,b)=>sortSelect.value==="az"?a.title.localeCompare(b.title):sortSelect.value==="za"?b.title.localeCompare(a.title):b.rank-a.rank||a.title.localeCompare(b.title));grid.innerHTML=shown.map((x,i)=>`<article class="activity-card"><div class="card-top"><span class="tag">${esc(x.type)}</span><span class="card-number">${String(i+1).padStart(2,"0")}</span></div><h3>${esc(x.title)}</h3><p class="card-category">${esc(x.category)}</p><div class="card-actions"><button class="card-button primary" data-action="preview" data-path="${esc(x.path)}" type="button">Preview</button><button class="card-button" data-action="code" data-path="${esc(x.path)}" type="button">View code</button><a class="open-link" href="${encodeURI(x.path)}" target="_blank" rel="noreferrer">File ↗</a></div></article>`).join("");emptyState.hidden=shown.length>0;resultCount.textContent=`${shown.length} / ${activities.length} activities`;}
+function renderNotes(){learningGrid.innerHTML=notes.map((n,i)=>`<article class="learning-card"><div class="note-top"><span class="tag">${esc(n.area)}</span><span class="card-number">NOTE ${String(i+1).padStart(2,"0")}</span></div><h3>${esc(n.topic)}</h3><p>${esc(n.summary)}</p><details><summary>Try it / see an example</summary><p>${esc(n.try)}</p><pre><code>${esc(n.example)}</code></pre></details></article>`).join("");}
+async function getText(path){let r=await fetch(encodeURI(path));if(!r.ok)throw Error(r.status);return r.text();}
+function view(which){document.querySelectorAll(".dialog-tab").forEach(b=>{let active=b.dataset.view===which;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelector("#previewPanel").hidden=which!=="preview";document.querySelector("#codePanel").hidden=which!=="code";}
+async function openWork(path,which){let item=activities.find(x=>x.path===path);if(!item)return;document.querySelector("#dialogTitle").textContent=item.title;document.querySelector("#dialogMeta").textContent=item.category+" / "+item.type;document.querySelector("#dialogPath").textContent=path;document.querySelector("#openOriginal").href=encodeURI(path);document.querySelector("#workFrame").src=encodeURI(path);view(which);if(!dialog.open)dialog.showModal();if(which==="code"){let folder=path.slice(0,path.lastIndexOf("/")),files=[path,folder+"/styles.css",folder+"/style.css"],loaded=[];for(let p of files){try{loaded.push({path:p,source:await getText(p)});}catch{}}if(!loaded.length){document.querySelector("#codeOutput").textContent="Source could not be loaded.";return;}let tabs=document.querySelector("#codeTabs");tabs.innerHTML=loaded.map((f,i)=>`<button class="code-tab ${i===0?"active":""}" data-index="${i}" type="button">${f.path.endsWith(".css")?"CSS":"HTML"}</button>`).join("");let show=i=>{currentCode=loaded[i].source;document.querySelector("#codeOutput").textContent=currentCode;tabs.querySelectorAll("button").forEach((b,j)=>b.classList.toggle("active",i===j));};tabs.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>show(i)));show(0);}}
+grid.addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(b)openWork(b.dataset.path,b.dataset.action);});
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();}));
+document.querySelectorAll("[data-query]").forEach(b=>b.addEventListener("click",()=>{searchInput.value=b.dataset.query;activeFilter="All";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));render();document.querySelector("#activity-library").scrollIntoView({behavior:"smooth"});}));
+searchInput.addEventListener("input",render);sortSelect.addEventListener("change",render);
+document.querySelectorAll(".dialog-tab").forEach(b=>b.addEventListener("click",()=>view(b.dataset.view)));document.querySelector("#closeDialog").addEventListener("click",()=>dialog.close());dialog.addEventListener("close",()=>document.querySelector("#workFrame").src="about:blank");
+document.querySelector("#copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(currentCode);document.querySelector("#copyCode").textContent="Copied";}catch{document.querySelector("#copyCode").textContent="Copy unavailable";}setTimeout(()=>document.querySelector("#copyCode").textContent="Copy code",1300);});
+document.querySelector("#themeToggle").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("archive-theme",document.body.classList.contains("dark")?"dark":"light");});if(localStorage.getItem("archive-theme")==="dark")document.body.classList.add("dark");
+const menuToggle=document.querySelector("#menuToggle"),sideNav=document.querySelector("#sideNav");menuToggle.addEventListener("click",()=>{let open=sideNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));});sideNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{sideNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();searchInput.focus();}});
+async function init(){try{let [a,n]=await Promise.all([fetch("data/activities.json"),fetch("data/learning-notes.json")]);if(!a.ok||!n.ok)throw Error("Archive data unavailable");activities=await a.json();notes=await n.json();document.querySelector("#htmlCount").textContent=activities.filter(x=>x.category==="HTML5").length;document.querySelector("#cssCount").textContent=activities.filter(x=>x.category==="CSS3").length;document.querySelector("#projectCount").textContent=activities.filter(x=>x.category==="Certification Projects").length;document.querySelector("#totalCount").textContent=activities.length;render();renderNotes();}catch(e){grid.innerHTML='<p class="loading-state">Could not load archive data. Run through a local server and refresh.</p>';console.error(e);}}init();
