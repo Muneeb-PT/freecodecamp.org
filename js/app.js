@@ -1,25 +1,378 @@
-const grid=document.querySelector("#activityGrid"),searchInput=document.querySelector("#searchInput"),emptyState=document.querySelector("#emptyState"),resultCount=document.querySelector("#resultCount"),sortSelect=document.querySelector("#sortSelect"),learningGrid=document.querySelector("#learningGrid"),dialog=document.querySelector("#workDialog");
-let activities=[],notes=[],activeFilter="All",currentCode="";
-const aliases={form:["survey","input","validation","email","contact"],layout:["grid","flexbox","flex","columns","rows","cards"],responsive:["mobile","media query","breakpoint","viewport"],animation:["transition","transform","keyframes"],table:["tables","tabular"],accessibility:["semantic","aria","keyboard","screen reader"],image:["picture","photo","alt"],navigation:["nav","menu"],box:["padding","margin","border"],html:["markup","element","tag"],css:["stylesheet","style","selector"],project:["certification","tribute","landing","documentation"]};
-const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const distance=(a,b)=>{let r=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,r[j]+1,r[j-1]+(a[i-1]===b[j-1]?0:1));r=n;}return r[b.length];};
-function score(item,q){if(!q)return 1;const title=norm(item.title),all=norm([item.title,item.category,item.type,item.path].join(" ")),parts=norm(q).split(" ").filter(Boolean);let points=title===norm(q)?100:title.includes(norm(q))?60:all.includes(norm(q))?30:0;for(const word of parts){let ok=all.includes(word)||(aliases[word]||[]).some(a=>all.includes(norm(a)))||(word.length>3&&title.split(" ").some(p=>distance(word,p)<=1));if(!ok)return 0;points+=title.includes(word)?18:9;}return points;}
-function render(){let q=searchInput.value.trim(),f=activeFilter.toLowerCase();let shown=activities.map(x=>({...x,rank:score(x,q)})).filter(x=>(activeFilter==="All"||x.category.toLowerCase()===f||x.type.toLowerCase()===f)&&(!q||x.rank)).sort((a,b)=>sortSelect.value==="az"?a.title.localeCompare(b.title):sortSelect.value==="za"?b.title.localeCompare(a.title):b.rank-a.rank||a.title.localeCompare(b.title));grid.innerHTML=shown.map((x,i)=>`<article class="activity-card"><div class="card-top"><span class="tag">${esc(x.type)}</span><span class="card-number">${String(i+1).padStart(2,"0")}</span></div><h3>${esc(x.title)}</h3><p class="card-category">${esc(x.category)}</p><a class="card-preview" href="${encodeURI(x.path)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(x.title)} in a new page"><span class="preview-label">LIVE PREVIEW <span>↗ Open full page</span></span><span class="preview-window"><span class="preview-chrome"><i></i><i></i><i></i><b>${esc(x.title)}</b></span><span class="preview-placeholder">Move pointer here to inspect the work</span></span></a><div class="card-actions"><button class="card-button" data-action="code" data-path="${esc(x.path)}" type="button">View code</button><a class="open-link" href="${encodeURI(x.path)}" target="_blank" rel="noopener noreferrer">Open activity ↗</a></div></article>`).join("");emptyState.hidden=shown.length>0;resultCount.textContent=`${shown.length} / ${activities.length} activities`;}
-function renderNotes(){learningGrid.innerHTML=notes.map((n,i)=>`<article class="learning-card"><div class="note-top"><span class="tag">${esc(n.area)}</span><span class="card-number">NOTE ${String(i+1).padStart(2,"0")}</span></div><h3>${esc(n.topic)}</h3><p>${esc(n.summary)}</p><details><summary>Try it / see an example</summary><p>${esc(n.try)}</p><pre><code>${esc(n.example)}</code></pre></details></article>`).join("");}
-async function getText(path){let r=await fetch(encodeURI(path));if(!r.ok)throw Error(r.status);return r.text();}
-function view(which){document.querySelectorAll(".dialog-tab").forEach(b=>{let active=b.dataset.view===which;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelector("#previewPanel").hidden=which!=="preview";document.querySelector("#codePanel").hidden=which!=="code";}
-async function openWork(path,which){let item=activities.find(x=>x.path===path);if(!item)return;document.querySelector("#dialogTitle").textContent=item.title;document.querySelector("#dialogMeta").textContent=item.category+" / "+item.type;document.querySelector("#dialogPath").textContent=path;document.querySelector("#openOriginal").href=encodeURI(path);document.querySelector("#workFrame").src=encodeURI(path);view(which);if(!dialog.open)dialog.showModal();if(which==="code"){let folder=path.slice(0,path.lastIndexOf("/")),files=[path,folder+"/styles.css",folder+"/style.css"],loaded=[];for(let p of files){try{loaded.push({path:p,source:await getText(p)});}catch{}}if(!loaded.length){document.querySelector("#codeOutput").textContent="Source could not be loaded.";return;}let tabs=document.querySelector("#codeTabs");tabs.innerHTML=loaded.map((f,i)=>`<button class="code-tab ${i===0?"active":""}" data-index="${i}" type="button">${f.path.endsWith(".css")?"CSS":"HTML"}</button>`).join("");let show=i=>{currentCode=loaded[i].source;document.querySelector("#codeOutput").textContent=currentCode;tabs.querySelectorAll("button").forEach((b,j)=>b.classList.toggle("active",i===j));};tabs.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>show(i)));show(0);}}
-grid.addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(b&&b.dataset.action==="code")openWork(b.dataset.path,"code");});
-function loadCardPreview(link){if(link.dataset.loaded==="true")return;const frame=document.createElement("iframe");frame.src=link.href;frame.title="Live preview of "+(link.getAttribute("aria-label")||"activity");frame.loading="lazy";frame.tabIndex=-1;frame.setAttribute("aria-hidden","true");link.querySelector(".preview-window").append(frame);link.dataset.loaded="true";}
-grid.addEventListener("pointerover",e=>{const link=e.target.closest(".card-preview");if(link)loadCardPreview(link);});
-grid.addEventListener("focusin",e=>{const link=e.target.closest(".card-preview");if(link)loadCardPreview(link);});
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();}));
-document.querySelectorAll("[data-query]").forEach(b=>b.addEventListener("click",()=>{searchInput.value=b.dataset.query;activeFilter="All";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));render();document.querySelector("#activity-library").scrollIntoView({behavior:"smooth"});}));
-searchInput.addEventListener("input",render);sortSelect.addEventListener("change",render);
-document.querySelectorAll(".dialog-tab").forEach(b=>b.addEventListener("click",()=>view(b.dataset.view)));document.querySelector("#closeDialog").addEventListener("click",()=>dialog.close());dialog.addEventListener("close",()=>document.querySelector("#workFrame").src="about:blank");
-document.querySelector("#copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(currentCode);document.querySelector("#copyCode").textContent="Copied";}catch{document.querySelector("#copyCode").textContent="Copy unavailable";}setTimeout(()=>document.querySelector("#copyCode").textContent="Copy code",1300);});
-document.querySelector("#themeToggle").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("archive-theme",document.body.classList.contains("dark")?"dark":"light");});if(localStorage.getItem("archive-theme")==="dark")document.body.classList.add("dark");
-const menuToggle=document.querySelector("#menuToggle"),sideNav=document.querySelector("#sideNav");menuToggle.addEventListener("click",()=>{let open=sideNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));});sideNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{sideNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
-document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();searchInput.focus();}});
-async function init(){try{let [a,n]=await Promise.all([fetch("data/activities.json"),fetch("data/learning-notes.json")]);if(!a.ok||!n.ok)throw Error("Archive data unavailable");activities=await a.json();notes=await n.json();document.querySelector("#htmlCount").textContent=activities.filter(x=>x.category==="HTML5").length;document.querySelector("#cssCount").textContent=activities.filter(x=>x.category==="CSS3").length;document.querySelector("#projectCount").textContent=activities.filter(x=>x.category==="Certification Projects").length;document.querySelector("#totalCount").textContent=activities.length;render();renderNotes();}catch(e){grid.innerHTML='<p class="loading-state">Could not load archive data. Run through a local server and refresh.</p>';console.error(e);}}init();
+const grid = document.querySelector("#activityGrid");
+const searchInput = document.querySelector("#searchInput");
+const emptyState = document.querySelector("#emptyState");
+const resultCount = document.querySelector("#resultCount");
+const sortSelect = document.querySelector("#sortSelect");
+const learningGrid = document.querySelector("#learningGrid");
+const dialog = document.querySelector("#workDialog");
+
+let activities = [];
+let notes = [];
+let activeFilter = "All";
+let currentCode = "";
+let previewObserver;
+
+const aliases = {
+  form: ["survey", "input", "validation", "email", "contact"],
+  layout: ["grid", "flexbox", "flex", "columns", "rows", "cards"],
+  responsive: ["mobile", "media query", "breakpoint", "viewport"],
+  animation: ["transition", "transform", "keyframes"],
+  table: ["tables", "tabular"],
+  accessibility: ["semantic", "aria", "keyboard", "screen reader"],
+  image: ["picture", "photo", "alt"],
+  navigation: ["nav", "menu"],
+  box: ["padding", "margin", "border"],
+  html: ["markup", "element", "tag"],
+  css: ["stylesheet", "style", "selector"],
+  project: ["certification", "tribute", "landing", "documentation"]
+};
+
+const norm = value => String(value ?? "")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/[^a-z0-9]+/g, " ")
+  .trim();
+
+function safeActivityPath(path) {
+  if (typeof path !== "string" || !path.startsWith("content/") || path.includes("..") || path.startsWith("/") || /^[a-z]+:/i.test(path)) {
+    throw new Error("The activity contains an invalid local file path.");
+  }
+  const url = new URL(path, document.baseURI);
+  if (url.origin !== location.origin) throw new Error("Only local activity files can be previewed.");
+  return url.href;
+}
+
+function distance(a, b) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    row = next;
+  }
+  return row[b.length];
+}
+
+function score(item, query) {
+  if (!query) return 1;
+  const title = norm(item.title);
+  const all = norm([item.title, item.category, item.type, item.path].join(" "));
+  const parts = norm(query).split(" ").filter(Boolean);
+  let points = title === norm(query) ? 100 : title.includes(norm(query)) ? 60 : all.includes(norm(query)) ? 30 : 0;
+  for (const word of parts) {
+    const matched = all.includes(word) ||
+      (aliases[word] || []).some(alias => all.includes(norm(alias))) ||
+      (word.length > 3 && title.split(" ").some(part => distance(word, part) <= 1));
+    if (!matched) return 0;
+    points += title.includes(word) ? 18 : 9;
+  }
+  return points;
+}
+
+function make(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = String(text);
+  return node;
+}
+
+function buildActivityCard(item, index) {
+  const card = make("article", "activity-card");
+  const top = make("div", "card-top");
+  top.append(make("span", "tag", item.type), make("span", "card-number", String(index + 1).padStart(2, "0")));
+  card.append(top, make("h3", "", item.title), make("p", "card-category", item.category));
+
+  const preview = make("a", "card-preview");
+  const path = safeActivityPath(item.path);
+  preview.href = path;
+  preview.target = "_blank";
+  preview.rel = "noopener noreferrer";
+  preview.setAttribute("aria-label", "Open " + item.title + " in a new tab");
+
+  const windowBox = make("span", "preview-window");
+  const chrome = make("span", "preview-chrome");
+  chrome.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 3; i++) chrome.append(make("i"));
+  chrome.append(make("b", "", item.title));
+  const status = make("span", "preview-status", "Loading live page…");
+  status.setAttribute("aria-hidden", "true");
+  windowBox.append(chrome, status);
+  preview.append(windowBox);
+  preview.dataset.previewPath = item.path;
+  card.append(preview);
+
+  const actions = make("div", "card-actions");
+  const codeButton = make("button", "card-button", "View code");
+  codeButton.type = "button";
+  codeButton.dataset.action = "code";
+  codeButton.dataset.path = item.path;
+  const openLink = make("a", "open-link", "Open activity ↗");
+  openLink.href = path;
+  openLink.target = "_blank";
+  openLink.rel = "noopener noreferrer";
+  actions.append(codeButton, openLink);
+  card.append(actions);
+  return { card, preview };
+}
+
+function loadCardPreview(link) {
+  if (link.dataset.loaded === "true") return;
+  let path;
+  try {
+    path = safeActivityPath(link.dataset.previewPath);
+  } catch (error) {
+    link.querySelector(".preview-status").textContent = "Preview unavailable";
+    console.error("Preview path rejected:", error);
+    return;
+  }
+
+  const frame = document.createElement("iframe");
+  frame.src = path;
+  frame.title = "Live preview of " + link.getAttribute("aria-label");
+  frame.loading = "eager";
+  frame.tabIndex = -1;
+  frame.setAttribute("aria-hidden", "true");
+  frame.setAttribute("sandbox", "allow-scripts allow-forms");
+  frame.addEventListener("load", () => {
+    const status = link.querySelector(".preview-status");
+    if (status) status.remove();
+  }, { once: true });
+  frame.addEventListener("error", () => {
+    const status = link.querySelector(".preview-status");
+    if (status) status.textContent = "Preview could not be loaded";
+  }, { once: true });
+  link.querySelector(".preview-window").append(frame);
+  link.dataset.loaded = "true";
+}
+
+function observePreviews() {
+  if (previewObserver) previewObserver.disconnect();
+  if ("IntersectionObserver" in window) {
+    previewObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          loadCardPreview(entry.target);
+          previewObserver.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: "260px 0px" });
+    grid.querySelectorAll(".card-preview").forEach(link => previewObserver.observe(link));
+  } else {
+    grid.querySelectorAll(".card-preview").forEach(link => {
+      if (link.getBoundingClientRect().top < innerHeight + 250) loadCardPreview(link);
+    });
+  }
+}
+
+function render() {
+  const query = searchInput.value.trim();
+  const filter = activeFilter.toLowerCase();
+  const shown = activities
+    .map(item => ({ ...item, rank: score(item, query) }))
+    .filter(item => (activeFilter === "All" || item.category.toLowerCase() === filter || item.type.toLowerCase() === filter) && (!query || item.rank))
+    .sort((a, b) => sortSelect.value === "az" ? a.title.localeCompare(b.title) :
+      sortSelect.value === "za" ? b.title.localeCompare(a.title) :
+      b.rank - a.rank || a.title.localeCompare(b.title));
+
+  grid.replaceChildren();
+  const previews = [];
+  shown.forEach((item, index) => {
+    try {
+      const built = buildActivityCard(item, index);
+      grid.append(built.card);
+      previews.push(built.preview);
+    } catch (error) {
+      console.error("Could not render activity:", item.title, error);
+    }
+  });
+  emptyState.hidden = grid.children.length > 0;
+  resultCount.textContent = grid.children.length + " / " + activities.length + " activities";
+  observePreviews();
+}
+
+function renderNotes() {
+  learningGrid.replaceChildren();
+  notes.forEach((note, index) => {
+    const card = make("article", "learning-card");
+    const top = make("div", "note-top");
+    top.append(make("span", "tag", note.area), make("span", "card-number", "NOTE " + String(index + 1).padStart(2, "0")));
+    card.append(top, make("h3", "", note.topic), make("p", "", note.summary));
+    const details = document.createElement("details");
+    details.append(make("summary", "", "Try it / see an example"), make("p", "", note.try));
+    const pre = document.createElement("pre");
+    pre.append(make("code", "", note.example));
+    details.append(pre);
+    card.append(details);
+    learningGrid.append(card);
+  });
+}
+
+async function getText(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error("Could not load " + path + " (" + response.status + ").");
+  return response.text();
+}
+
+function view(which) {
+  document.querySelectorAll(".dialog-tab").forEach(button => {
+    const active = button.dataset.view === which;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+  document.querySelector("#previewPanel").hidden = which !== "preview";
+  document.querySelector("#codePanel").hidden = which !== "code";
+}
+
+async function openWork(path, which) {
+  const item = activities.find(activity => activity.path === path);
+  if (!item) return;
+  const safePath = safeActivityPath(path);
+  document.querySelector("#dialogTitle").textContent = item.title;
+  document.querySelector("#dialogMeta").textContent = item.category + " / " + item.type;
+  document.querySelector("#dialogPath").textContent = path;
+  document.querySelector("#openOriginal").href = safePath;
+  document.querySelector("#workFrame").src = safePath;
+  view(which);
+  if (!dialog.open) dialog.showModal();
+
+  if (which !== "code") return;
+  const output = document.querySelector("#codeOutput");
+  const tabs = document.querySelector("#codeTabs");
+  output.textContent = "Loading source…";
+  tabs.replaceChildren();
+  const folder = path.slice(0, path.lastIndexOf("/"));
+  const candidates = [path, folder + "/styles.css", folder + "/style.css"];
+  const loaded = [];
+  try {
+    loaded.push({ path, source: await getText(safePath) });
+  } catch (error) {
+    output.textContent = "The activity source could not be loaded. " + error.message;
+    console.error(error);
+    return;
+  }
+  for (const candidate of candidates.slice(1)) {
+    try {
+      loaded.push({ path: candidate, source: await getText(safeActivityPath(candidate)) });
+    } catch (error) {
+      if (!(error.message.includes("(404)"))) console.warn("Optional stylesheet unavailable:", error.message);
+    }
+  }
+  const show = index => {
+    currentCode = loaded[index].source;
+    output.textContent = currentCode;
+    tabs.querySelectorAll("button").forEach((button, position) => button.classList.toggle("active", position === index));
+  };
+  loaded.forEach((file, index) => {
+    const button = make("button", "code-tab", file.path.endsWith(".css") ? "CSS" : "HTML");
+    button.type = "button";
+    if (index === 0) button.classList.add("active");
+    button.addEventListener("click", () => show(index));
+    tabs.append(button);
+  });
+  show(0);
+}
+
+grid.addEventListener("click", event => {
+  const button = event.target.closest("[data-action='code']");
+  if (button) openWork(button.dataset.path, "code").catch(error => {
+    document.querySelector("#codeOutput").textContent = "Could not open source: " + error.message;
+    console.error(error);
+  });
+});
+
+grid.addEventListener("pointerover", event => {
+  const link = event.target.closest(".card-preview");
+  if (link) loadCardPreview(link);
+});
+grid.addEventListener("focusin", event => {
+  const link = event.target.closest(".card-preview");
+  if (link) loadCardPreview(link);
+});
+
+document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
+  activeFilter = button.dataset.filter;
+  document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
+  render();
+}));
+
+document.querySelectorAll("[data-query]").forEach(button => button.addEventListener("click", () => {
+  searchInput.value = button.dataset.query;
+  activeFilter = "All";
+  document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item.dataset.filter === "All"));
+  render();
+  document.querySelector("#activity-library").scrollIntoView({ behavior: "smooth" });
+}));
+
+searchInput.addEventListener("input", render);
+sortSelect.addEventListener("change", render);
+document.querySelectorAll(".dialog-tab").forEach(button => button.addEventListener("click", () => view(button.dataset.view)));
+document.querySelector("#closeDialog").addEventListener("click", () => dialog.close());
+dialog.addEventListener("close", () => { document.querySelector("#workFrame").src = "about:blank"; });
+
+document.querySelector("#copyCode").addEventListener("click", async () => {
+  const button = document.querySelector("#copyCode");
+  try {
+    await navigator.clipboard.writeText(currentCode);
+    button.textContent = "Copied";
+  } catch (error) {
+    button.textContent = "Copy unavailable";
+    console.warn("Clipboard access was not granted:", error);
+  }
+  window.setTimeout(() => { button.textContent = "Copy code"; }, 1300);
+});
+
+function setTheme(isDark) {
+  document.body.classList.toggle("dark", isDark);
+  try { localStorage.setItem("archive-theme", isDark ? "dark" : "light"); }
+  catch (error) { console.warn("Theme preference could not be saved:", error); }
+}
+try {
+  setTheme(localStorage.getItem("archive-theme") === "dark");
+} catch (error) {
+  console.warn("Theme preference could not be read:", error);
+}
+document.querySelector("#themeToggle").addEventListener("click", () => setTheme(!document.body.classList.contains("dark")));
+
+const menuToggle = document.querySelector("#menuToggle");
+const sideNav = document.querySelector("#sideNav");
+menuToggle.addEventListener("click", () => {
+  const open = sideNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+});
+sideNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  sideNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+}));
+
+document.addEventListener("keydown", event => {
+  if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+    event.preventDefault();
+    searchInput.focus();
+  }
+});
+
+async function init() {
+  try {
+    const [activityResponse, notesResponse] = await Promise.all([
+      fetch("data/activities.json"),
+      fetch("data/learning-notes.json")
+    ]);
+    if (!activityResponse.ok || !notesResponse.ok) throw new Error("Archive data could not be loaded. Check the JSON files and local server.");
+    activities = await activityResponse.json();
+    notes = await notesResponse.json();
+    document.querySelector("#htmlCount").textContent = activities.filter(item => item.category === "HTML5").length;
+    document.querySelector("#cssCount").textContent = activities.filter(item => item.category === "CSS3").length;
+    document.querySelector("#projectCount").textContent = activities.filter(item => item.category === "Certification Projects").length;
+    document.querySelector("#totalCount").textContent = activities.length;
+    render();
+    renderNotes();
+  } catch (error) {
+    grid.replaceChildren(make("p", "loading-state", "The archive could not load its data. Run it through a local web server, then refresh."));
+    resultCount.textContent = "Catalogue unavailable";
+    console.error("Archive initialisation failed:", error);
+  }
+}
+
+init();
