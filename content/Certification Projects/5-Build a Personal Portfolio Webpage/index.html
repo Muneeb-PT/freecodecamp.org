@@ -1,68 +1,337 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Personal Portfolio</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Mohammed Muneeb PT - Computer Science Engineering student, developer and technology enthusiast.">
+
+    <title>Mohammed Muneeb PT | Developer Portfolio</title>
+
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-  <!-- Navigation Bar -->
-  <nav id="navbar">
-    <ul class="nav-list">
-      <li><a href="#welcome-section">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#welcome-section" class="logo">
+            M<span>.</span>
+        </a>
 
-  <!-- Welcome Section -->
-  <section id="welcome-section">
-    <div class="welcome-content">
-      <h1>Hello, I'm a Web Developer</h1>
-      <p>Building clean, responsive, and user-friendly websites.</p>
-    </div>
-  </section>
+        <div class="nav-links">
+            <a href="#welcome-section">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
 
-  <!-- Projects Section -->
-  <section id="projects">
-    <h2>My Recent Work</h2>
-    <div class="projects-grid">
+        <a href="https://github.com/Muneeb-PT"
+           target="_blank"
+           class="nav-github">
+            GitHub ↗
+        </a>
+    </nav>
 
-      <div class="project-tile">
-        <h3>Survey Form</h3>
-        <p>A responsive feedback form designed with semantic HTML and custom CSS.</p>
-        <a href="https://github.com" target="_blank" class="project-link">View Project &rarr;</a>
-      </div>
 
-      <div class="project-tile">
-        <h3>Tribute Page</h3>
-        <p>A clean editorial layout highlighting key historical milestones.</p>
-        <a href="https://github.com" target="_blank" class="project-link">View Project &rarr;</a>
-      </div>
+    <!-- Welcome Section -->
+    <section id="welcome-section">
 
-      <div class="project-tile">
-        <h3>Technical Docs</h3>
-        <p>A structured documentation page featuring a fixed side navigation.</p>
-        <a href="https://github.com" target="_blank" class="project-link">View Project &rarr;</a>
-      </div>
+        <div class="welcome-content">
 
-    </div>
-  </section>
+            <p class="eyebrow">
+                <span class="status-dot"></span>
+                COMPUTER SCIENCE ENGINEERING STUDENT
+            </p>
 
-  <!-- Contact / Profile Section -->
-  <section id="contact">
-    <h2>Let's Connect</h2>
-    <p>Check out my coding journey and repositories below.</p>
-    <a id="profile-link" href="https://github.com" target="_blank" class="btn-primary">
-      Visit My GitHub Profile
-    </a>
-  </section>
+            <h1>
+                Building ideas<br>
+                into <span class="gradient-text">reality.</span>
+            </h1>
 
-  <footer>
-    <p>&copy; 2026 Personal Portfolio. Built with HTML &amp; CSS.</p>
-  </footer>
+            <p class="welcome-description">
+                Hi, I'm <strong>Mohammed Muneeb PT</strong>.
+                I explore the intersection of software engineering,
+                artificial intelligence and emerging technologies.
+                I believe in learning by building.
+            </p>
+
+            <div class="welcome-buttons">
+                <a href="#projects" class="primary-button">
+                    Explore My Work ↓
+                </a>
+
+                <a href="https://github.com/Muneeb-PT"
+                   target="_blank"
+                   id="profile-link"
+                   class="secondary-button">
+                    GitHub Profile ↗
+                </a>
+            </div>
+
+            <div class="welcome-footer">
+                <span>BASED IN KERALA, INDIA</span>
+                <span>LEARNING · BUILDING · EXPLORING</span>
+            </div>
+
+        </div>
+
+        <div class="hero-decoration">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-center">
+                <span>&lt;/&gt;</span>
+            </div>
+            <span class="floating-label label-one">01 / CODE</span>
+            <span class="floating-label label-two">02 / CREATE</span>
+            <span class="floating-label label-three">03 / INNOVATE</span>
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="content-section">
+
+        <div class="section-heading">
+            <span class="section-number">01 — ABOUT</span>
+            <h2>A little about <span>me.</span></h2>
+        </div>
+
+        <div class="about-content">
+
+            <div class="about-text">
+                <p>
+                    I'm a Computer Science and Engineering student
+                    interested in understanding how technology works
+                    and using that knowledge to solve real-world problems.
+                </p>
+
+                <p>
+                    My interests include software development,
+                    artificial intelligence, cybersecurity,
+                    electronics and interdisciplinary engineering.
+                </p>
+
+                <p>
+                    Currently, I'm strengthening my fundamentals,
+                    exploring new technologies and developing
+                    practical projects.
+                </p>
+            </div>
+
+            <div class="skills-container">
+                <h3>TECHNOLOGIES & INTERESTS</h3>
+
+                <div class="skills">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                    <span>Java</span>
+                    <span>Python</span>
+                    <span>C Programming</span>
+                    <span>React</span>
+                    <span>Git & GitHub</span>
+                    <span>AI / ML</span>
+                    <span>Cybersecurity</span>
+                    <span>Electronics</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="content-section">
+
+        <div class="section-heading">
+            <span class="section-number">02 — SELECTED WORK</span>
+            <h2>Things I've <span>built.</span></h2>
+
+            <p class="section-description">
+                A collection of experiments, learning projects
+                and practical engineering work.
+            </p>
+        </div>
+
+
+        <div class="project-grid">
+
+            <!-- Project 1 -->
+            <article class="project-tile">
+
+                <div class="project-visual visual-one">
+                    <span class="visual-icon">✳</span>
+                    <span class="visual-caption">01 / AI & AUTOMATION</span>
+                </div>
+
+                <div class="project-info">
+                    <span class="project-category">ARTIFICIAL INTELLIGENCE</span>
+
+                    <h3>AutoDoc AI</h3>
+
+                    <p>
+                        An AI-focused project exploring intelligent
+                        document processing and automation.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>AI</span>
+                        <span>Automation</span>
+                    </div>
+
+                    <a href="https://github.com/Muneeb-PT/AutoDoc-AI"
+                       target="_blank">
+                        Explore Project ↗
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- Project 2 -->
+            <article class="project-tile">
+
+                <div class="project-visual visual-two">
+                    <span class="visual-icon">✚</span>
+                    <span class="visual-caption">02 / SOFTWARE ENGINEERING</span>
+                </div>
+
+                <div class="project-info">
+                    <span class="project-category">JAVA APPLICATION</span>
+
+                    <h3>MediNexus</h3>
+
+                    <p>
+                        A hospital management application designed
+                        to organize healthcare workflows and
+                        role-based access.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>Java</span>
+                        <span>JavaFX</span>
+                        <span>MySQL</span>
+                    </div>
+
+                    <a href="https://github.com/Muneeb-PT/MediNexus"
+                       target="_blank">
+                        Explore Project ↗
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- Project 3 -->
+            <article class="project-tile">
+
+                <div class="project-visual visual-three">
+                    <span class="visual-icon">◉</span>
+                    <span class="visual-caption">03 / WEB DEVELOPMENT</span>
+                </div>
+
+                <div class="project-info">
+                    <span class="project-category">WEB APPLICATION</span>
+
+                    <h3>Weather App</h3>
+
+                    <p>
+                        A responsive weather application developed
+                        to explore frontend development and
+                        API integration.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>React</span>
+                        <span>API</span>
+                        <span>CSS</span>
+                    </div>
+
+                    <a href="https://github.com/Muneeb-PT/Weather_App"
+                       target="_blank">
+                        Explore Project ↗
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- Project 4 -->
+            <article class="project-tile">
+
+                <div class="project-visual visual-four">
+                    <span class="visual-icon">⌘</span>
+                    <span class="visual-caption">04 / LEARNING & DEVELOPMENT</span>
+                </div>
+
+                <div class="project-info">
+                    <span class="project-category">DEVELOPER LEARNING</span>
+
+                    <h3>freeCodeCamp Archive</h3>
+
+                    <p>
+                        A structured learning archive documenting
+                        my journey through web development,
+                        programming and computer science.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <a href="https://github.com/Muneeb-PT"
+                       target="_blank">
+                        Explore Repository ↗
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="content-section contact-section">
+
+        <span class="section-number">03 — GET IN TOUCH</span>
+
+        <h2>
+            Have an idea?<br>
+            Let's <span>build it.</span>
+        </h2>
+
+        <p>
+            Interested in technology, engineering, collaboration
+            or meaningful projects? Let's connect.
+        </p>
+
+        <a href="https://github.com/Muneeb-PT"
+           target="_blank"
+           class="primary-button">
+            Connect on GitHub ↗
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <a href="#welcome-section" class="logo">
+            M<span>.</span>
+        </a>
+
+        <p>Designed & developed by Mohammed Muneeb PT.</p>
+
+        <span>© 2026 · KEEP BUILDING.</span>
+
+    </footer>
 
 </body>
 </html>
