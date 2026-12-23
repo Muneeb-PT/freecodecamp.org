@@ -262,5 +262,167 @@
     "category": "CSS3",
     "type": "Workshop",
     "path": "content/CSS3/Workshops/9-Design a Set of Colorful Boxes/index.html"
+  },
+  {
+    "title": "Build a Book Catalog Table",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/8-Build-a-Book-Catalog-Table.html"
+  },
+  {
+    "title": "Build a Checkout Page",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/11-Build-a-Checkout-Page.html"
+  },
+  {
+    "title": "Build a Multimedia Player",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/13-Build-a-Multimedia-Player.html"
+  },
+  {
+    "title": "Build a Recipe Page",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/3-Build-a-Recipe-Page.html"
+  },
+  {
+    "title": "Build a Survey Form",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/9-Build-a-Survey-Form.html"
+  },
+  {
+    "title": "Build a Travel Agency Page",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/4-Build-a-Travel-Agency-Page.html"
+  },
+  {
+    "title": "Build a Video Compilation",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/6-Build-a-Video-Compilation.html"
+  },
+  {
+    "title": "Build an Event Hub",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/7-Build-an-Event-Hub.html"
+  },
+  {
+    "title": "Build an HTML Audio and Video Player",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/5-Build-an-HTML-Audio-and-Video-Player.html"
+  },
+  {
+    "title": "Debug a Donation Form",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/10-Debug-a-Donation-Form.html"
+  },
+  {
+    "title": "Debug a Pet Adoption Page",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/2-Debug-a-Pet-Adoption-Page.html"
+  },
+  {
+    "title": "Debug Camperbots Profile Page",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/1-Debug-Camperbots-Profile-Page.html"
+  },
+  {
+    "title": "Design a Movie Review Page",
+    "category": "HTML5",
+    "type": "Lab",
+    "path": "content/HTML5/Labs/12-Design-a-Movie-Review-Page.html"
+  },
+  {
+    "title": "Build a Bookstore Page",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/3-Build-a-Bookstore-Page.html"
+  },
+  {
+    "title": "Build a Cat Blog Page",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/9-Build-a-Cat-Blog-Page.html"
+  },
+  {
+    "title": "Build a cat Photo App",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/2-Build-a-cat-Photo-App.html"
+  },
+  {
+    "title": "Build a Curriculum Outline",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/1-Build-a-Curriculum-Outline.html"
+  },
+  {
+    "title": "Build a Final Table",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/11-Build-a-Final-Table.html"
+  },
+  {
+    "title": "Build a Heart Icon",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/5-Build-a-Heart-Icon.html"
+  },
+  {
+    "title": "Build a Hotel Feedback Form",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/10-Build-a-Hotel-Feedback-Form.html"
+  },
+  {
+    "title": "Build a List of Major Web Browsers",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/7-Build-a-List-of-Major-Web-Browsers.html"
+  },
+  {
+    "title": "Build a Tech Conference Schedule Table",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/13-Build-a-Tech-Conference-Schedule-Table.html"
+  },
+  {
+    "title": "Build a Video Display Using iframe",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/6-Build-a-Video-Display-Using-iframe.html"
+  },
+  {
+    "title": "Build an Accessible Audio Controller",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/14-Build-an-Accessible-Audio-Controller.html"
+  },
+  {
+    "title": "Build an HTML Player",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/4-Build-an-HTML-Player.html"
+  },
+  {
+    "title": "Build Quincy s Job Tips Page",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/8-Build-Quincy-s-Job-Tips-Page.html"
+  },
+  {
+    "title": "Debug a Coding Journey Blog Page",
+    "category": "HTML5",
+    "type": "Workshop",
+    "path": "content/HTML5/Workshops/12-Debug-a-Coding-Journey-Blog-Page.html"
   }
 ]
