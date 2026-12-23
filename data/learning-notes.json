@@ -1,0 +1,131 @@
+[
+  {
+    "topic": "HTML document structure",
+    "area": "HTML5",
+    "summary": "HTML gives a page its structure and meaning. The browser parses elements into a document tree; CSS handles presentation and JavaScript can add behaviour.",
+    "try": "Start with doctype, html, head and body. Keep metadata in head and visible content in body.",
+    "example": "<!doctype html>\n<html lang=\"en\">\n<head><title>Page</title></head>\n<body><main><h1>Hello</h1></main></body>\n</html>",
+    "keywords": [
+      "doctype",
+      "document",
+      "elements",
+      "tags",
+      "structure"
+    ]
+  },
+  {
+    "topic": "Semantic HTML",
+    "area": "HTML5",
+    "summary": "Semantic elements describe the purpose of content. Good structure improves maintainability and helps people using assistive technology navigate a page.",
+    "try": "Use header, nav, main, section, article and footer when their meaning fits. Keep headings in a logical order.",
+    "example": "<header>Site title</header>\n<nav aria-label=\"Main\">…</nav>\n<main><article>…</article></main>",
+    "keywords": [
+      "accessibility",
+      "landmarks",
+      "article",
+      "navigation",
+      "meaning"
+    ]
+  },
+  {
+    "topic": "Forms and labels",
+    "area": "HTML5",
+    "summary": "Forms collect user input. A connected label gives a field an accessible name and makes the label itself clickable. Built-in input types help validate data.",
+    "try": "Match label for to input id. Choose suitable input types and make required fields clear.",
+    "example": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>",
+    "keywords": [
+      "survey",
+      "input",
+      "validation",
+      "email",
+      "radio",
+      "checkbox"
+    ]
+  },
+  {
+    "topic": "CSS box model",
+    "area": "CSS3",
+    "summary": "Each element is a box made of content, padding, border and margin. Sizing surprises often happen when padding and borders are added outside a declared width.",
+    "try": "Use border-box sizing for more predictable dimensions; use margin for outside spacing and padding for inside spacing.",
+    "example": "* { box-sizing: border-box; }\n.card { padding: 1rem; border: 1px solid; }",
+    "keywords": [
+      "padding",
+      "margin",
+      "border",
+      "width",
+      "sizing"
+    ]
+  },
+  {
+    "topic": "Flexbox",
+    "area": "CSS3",
+    "summary": "Flexbox arranges items along one main axis, as a row or a column. It is useful for toolbars, navigation and aligning items inside components.",
+    "try": "Apply display:flex to the parent. Use gap, justify-content and align-items to control spacing and alignment.",
+    "example": ".toolbar {\n display: flex;\n align-items: center;\n justify-content: space-between;\n gap: 1rem;\n}",
+    "keywords": [
+      "alignment",
+      "row",
+      "column",
+      "navigation",
+      "gap"
+    ]
+  },
+  {
+    "topic": "CSS Grid",
+    "area": "CSS3",
+    "summary": "Grid is a two-dimensional layout system for rows and columns. It works well for page structure and collections of cards.",
+    "try": "Use repeat() and minmax() to make columns adapt to available space instead of fixing every width.",
+    "example": ".cards {\n display: grid;\n grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));\n gap: 1rem;\n}",
+    "keywords": [
+      "columns",
+      "rows",
+      "cards",
+      "layout",
+      "minmax"
+    ]
+  },
+  {
+    "topic": "Responsive design",
+    "area": "CSS3",
+    "summary": "Responsive pages adapt to the available space. Flexible layouts should come first; add breakpoints when the content needs a different arrangement.",
+    "try": "Test narrow and wide screens. Avoid fixed page widths and check text wrapping, images and touch targets.",
+    "example": "img { max-width: 100%; height: auto; }\n@media (max-width: 40rem) {\n .layout { grid-template-columns: 1fr; }\n}",
+    "keywords": [
+      "mobile",
+      "media",
+      "query",
+      "breakpoint",
+      "viewport",
+      "fluid"
+    ]
+  },
+  {
+    "topic": "Accessibility basics",
+    "area": "Practice",
+    "summary": "Accessible interfaces support keyboard users, assistive technology and different ways of perceiving content. It is part of implementation, not a final decoration.",
+    "try": "Use real buttons and links, visible focus, descriptive labels, meaningful alt text and logical headings.",
+    "example": "<button type=\"button\" aria-expanded=\"false\">\n Show details\n</button>",
+    "keywords": [
+      "keyboard",
+      "focus",
+      "aria",
+      "alt",
+      "screen",
+      "reader"
+    ]
+  },
+  {
+    "topic": "Browser debugging",
+    "area": "Workflow",
+    "summary": "Developer tools help inspect the DOM, test CSS, read console errors and understand network requests. Change one thing at a time to isolate a problem.",
+    "try": "Reproduce the issue, inspect the element, check computed styles, test a small change, then verify again.",
+    "example": "1. Reproduce the issue\n2. Inspect the element\n3. Check computed styles\n4. Test a change\n5. Verify",
+    "keywords": [
+      "devtools",
+      "inspect",
+      "console",
+      "debugging",
+      "testing"
+    ]
+  }
+]
