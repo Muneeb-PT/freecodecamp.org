@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="A personal learning archive for exploring FreeCodeCamp projects, exercises, workshops and certification work.">
+
+    <title>Learning Archive | FreeCodeCamp</title>
+
+    <!-- Main Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- Application Container -->
+    <div class="app-container">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h1>Learning<span>Archive</span></h1>
+                <p>My Developer Workspace</p>
+            </div>
+
+            <nav class="sidebar-navigation" aria-label="Main navigation">
+
+                <p class="nav-heading">WORKSPACE</p>
+
+                <a href="#dashboard" class="nav-link active">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">LEARNING</p>
+
+                <a href="#html5" class="nav-link">HTML5</a>
+                <a href="#css3" class="nav-link">CSS3</a>
+                <a href="#javascript" class="nav-link">JavaScript</a>
+
+                <p class="nav-heading">ACHIEVEMENTS</p>
+
+                <a href="#certification" class="nav-link">
+                    Certification Projects
+                </a>
+
+                <a href="#certificate" class="nav-link">
+                    Certificate
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Built for continuous learning.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Application Area -->
+        <div class="main-container">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span>/</span>
+                    <strong>Dashboard</strong>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <label for="global-search" class="visually-hidden">
+                        Search learning activities
+                    </label>
+
+                    <input
+                        type="search"
+                        id="global-search"
+                        placeholder="Search activities..."
+                    >
+
+                    <button type="button" class="theme-toggle"
+                        aria-label="Toggle theme">
+                        Theme
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- Main Dashboard Content -->
+            <main id="dashboard" class="dashboard-content">
+
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+
+                    <div>
+                        <p class="eyebrow">LEARNING OVERVIEW</p>
+
+                        <h2>Welcome to your Learning Archive.</h2>
+
+                        <p>
+                            Explore your completed exercises, projects,
+                            workshops and learning progress.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- Overview Statistics -->
+                <section class="overview-section"
+                    aria-labelledby="overview-title">
+
+                    <h2 id="overview-title">Your Overview</h2>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <h3>HTML5 Activities</h3>
+                            <p class="stat-value" id="html-count">--</p>
+                            <span>Labs and workshops</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <h3>CSS3 Activities</h3>
+                            <p class="stat-value" id="css-count">--</p>
+                            <span>Labs and workshops</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <h3>Certification Projects</h3>
+                            <p class="stat-value" id="project-count">5</p>
+                            <span>FreeCodeCamp projects</span>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Learning Categories -->
+                <section class="categories-section"
+                    aria-labelledby="categories-title">
+
+                    <div class="section-heading">
+                        <h2 id="categories-title">Learning Categories</h2>
+                        <p>Browse your learning materials.</p>
+                    </div>
+
+                    <div class="category-grid">
+
+                        <article class="category-card" id="html5">
+                            <span class="category-label">FOUNDATION</span>
+                            <h3>HTML5</h3>
+                            <p>
+                                Explore HTML elements, semantic structure,
+                                forms and accessibility.
+                            </p>
+                            <a href="#html5">Explore HTML5</a>
+                        </article>
+
+                        <article class="category-card" id="css3">
+                            <span class="category-label">STYLING</span>
+                            <h3>CSS3</h3>
+                            <p>
+                                Explore selectors, layouts, responsive
+                                design and visual styling.
+                            </p>
+                            <a href="#css3">Explore CSS3</a>
+                        </article>
+
+                        <article class="category-card" id="javascript">
+                            <span class="category-label">COMING LATER</span>
+                            <h3>JavaScript</h3>
+                            <p>
+                                A dedicated space for future JavaScript
+                                exercises and projects.
+                            </p>
+                            <a href="#javascript">Explore JavaScript</a>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Certification Projects -->
+                <section class="projects-section" id="certification">
+
+                    <div class="section-heading">
+                        <h2>Certification Projects</h2>
+                        <p>Your five Responsive Web Design projects.</p>
+                    </div>
+
+                    <div id="certification-projects"
+                        class="projects-grid">
+
+                        <!-- Projects will be loaded using JavaScript later. -->
+
+                    </div>
+
+                </section>
+
+
+                <!-- Recent Activities -->
+                <section class="recent-section">
+
+                    <div class="section-heading">
+                        <h2>Recent Activities</h2>
+                        <p>Quick access to your learning work.</p>
+                    </div>
+
+                    <div id="recent-activities">
+
+                        <p>
+                            Your recent activities will appear here.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Certificate -->
+                <section class="certificate-section" id="certificate">
+
+                    <h2>My Certificate</h2>
+
+                    <p>
+                        Responsive Web Design Certification
+                    </p>
+
+                    <div id="certificate-preview">
+                        Certificate preview will appear here.
+                    </div>
+
+                </section>
+
+            </main>
+
+
+            <!-- Footer -->
+            <footer class="main-footer">
+
+                <p>
+                    Learning Archive · Built with HTML, CSS and JavaScript.
+                </p>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript Files -->
+    <script src="js/navigation.js" defer></script>
+    <script src="js/activities.js" defer></script>
+    <script src="js/search.js" defer></script>
+    <script src="js/filters.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+</body>
+</html>
