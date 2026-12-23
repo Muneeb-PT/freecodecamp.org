@@ -39,7 +39,8 @@ function safeActivityPath(path) {
     throw new Error("The activity contains an invalid local file path.");
   }
   const url = new URL(path, document.baseURI);
-  if (url.origin !== location.origin) throw new Error("Only local activity files can be previewed.");
+  const contentRoot = new URL("content/", document.baseURI).pathname;
+  if (url.origin !== location.origin || !url.pathname.startsWith(contentRoot)) throw new Error("Only files inside the local content folder can be previewed.");
   return url.href;
 }
 
