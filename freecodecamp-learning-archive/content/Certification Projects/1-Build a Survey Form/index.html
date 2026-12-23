@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Workspace Survey</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1 id="title">Developer Workspace Survey</h1>
+      <p id="description">Help us understand how developers set up their daily coding environments and tools.</p>
+    </header>
+
+    <form id="survey-form">
+      <!-- Name -->
+      <div class="form-group">
+        <label id="name-label" for="name">Full Name</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          placeholder="Enter your full name" 
+          required 
+        />
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label id="email-label" for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="Enter your email address" 
+          required 
+        />
+      </div>
+
+      <!-- Number -->
+      <div class="form-group">
+        <label id="number-label" for="number">Years of Coding Experience (Optional)</label>
+        <input 
+          type="number" 
+          id="number" 
+          name="experience" 
+          min="0" 
+          max="60" 
+          placeholder="Years (0 - 60)" 
+        />
+      </div>
+
+      <!-- Dropdown -->
+      <div class="form-group">
+        <label for="dropdown">Primary Operating System</label>
+        <select id="dropdown" name="os" required>
+          <option value="" disabled selected>Select your OS</option>
+          <option value="windows">Windows</option>
+          <option value="macos">macOS</option>
+          <option value="linux">Linux</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <!-- Radio Buttons -->
+      <div class="form-group">
+        <p class="group-label">Preferred Work Environment</p>
+        <label class="inline-label">
+          <input type="radio" name="work-mode" value="remote" checked />
+          Fully Remote
+        </label>
+        <label class="inline-label">
+          <input type="radio" name="work-mode" value="hybrid" />
+          Hybrid
+        </label>
+        <label class="inline-label">
+          <input type="radio" name="work-mode" value="onsite" />
+          On-site Office
+        </label>
+      </div>
+
+      <!-- Checkboxes -->
+      <div class="form-group">
+        <p class="group-label">Essential Desk Setup Gear (Check all that apply)</p>
+        <label class="inline-label">
+          <input type="checkbox" name="gear" value="mechanical-keyboard" />
+          Mechanical Keyboard
+        </label>
+        <label class="inline-label">
+          <input type="checkbox" name="gear" value="ultrawide-monitor" />
+          Ultrawide or Dual Monitors
+        </label>
+        <label class="inline-label">
+          <input type="checkbox" name="gear" value="standing-desk" />
+          Standing Desk
+        </label>
+        <label class="inline-label">
+          <input type="checkbox" name="gear" value="noise-cancelling-headphones" />
+          Noise-Cancelling Headphones
+        </label>
+      </div>
+
+      <!-- Textarea -->
+      <div class="form-group">
+        <label for="comments">Additional Workspace Tips or Comments</label>
+        <textarea 
+          id="comments" 
+          name="comments" 
+          rows="4" 
+          placeholder="Share any favorite tools, VS Code themes, or desk hacks..."
+        ></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" id="submit">Submit Survey</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+body {
+  background-color: #f4f4f4;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.color-box {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0; /* Prevents boxes from shrinking to 0 width on small screens */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Hexadecimal color value */
+.color1 {
+  background-color: #e63946;
+}
+
+/* RGB color value */
+.color2 {
+  background-color: rgb(42, 157, 143);
+}
+
+/* Predefined color keyword */
+.color3 {
+  background-color: coral;
+}
+
+/* HSL color value */
+.color4 {
+  background-color: hsl(210, 70%, 50%);
+}
+
+/* Any valid color value */
+.color5 {
+  background-color: #6a4c93;
+}
