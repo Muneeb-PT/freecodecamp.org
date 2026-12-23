@@ -3,74 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ada Lovelace — Tribute Page</title>
+  <title>My Personal Portfolio</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main id="main">
-    <header class="hero">
-      <h1 id="title">Ada Lovelace</h1>
-      <p class="subtitle">The Enchantress of Number &amp; Pioneer of Computer Programming</p>
-    </header>
 
-    <figure id="img-div">
-      <img 
-        id="image" 
-        src="https://wikimedia.org" 
-        alt="Watercolor portrait of Ada Lovelace painted by Alfred Edward Chalon around 1840" 
-      />
-      <figcaption id="img-caption">
-        Watercolor portrait of Augusta Ada King, Countess of Lovelace, painted by Alfred Edward Chalon (c. 1840).
-      </figcaption>
-    </figure>
+  <!-- Navigation Bar -->
+  <nav id="navbar">
+    <ul class="nav-list">
+      <li><a href="#welcome-section">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-    <section id="tribute-info">
-      <h2>Key Milestones in Her Life &amp; Legacy</h2>
-      <ul class="timeline">
-        <li>
-          <strong>1815</strong> — Born Augusta Ada Byron in London, England, to poet Lord Byron and mathematician Anne Isabella Milbanke.
-        </li>
-        <li>
-          <strong>1828</strong> — At age 12, designs a steam-powered flying machine after studying the anatomy of birds and writing an illustrated guide titled <em>Flyology</em>.
-        </li>
-        <li>
-          <strong>1833</strong> — Meets mathematician and inventor Charles Babbage, who introduces her to the prototype of his mechanical calculator, the Difference Engine.
-        </li>
-        <li>
-          <strong>1840</strong> — Studies advanced mathematics under Augustus De Morgan, one of the founders of modern mathematical logic.
-        </li>
-        <li>
-          <strong>1843</strong> — Translates Luigi Menabrea's paper on Babbage's Analytical Engine and appends her own extensive <em>Notes</em> (Notes A through G), which are three times longer than the original article.
-        </li>
-        <li>
-          <strong>1843 (Note G)</strong> — Publishes a step-by-step algorithm to compute Bernoulli numbers on the Analytical Engine—widely recognized as the first published computer program.
-        </li>
-        <li>
-          <strong>1843 (Poetical Science)</strong> — Envisions that computing machines could go beyond pure arithmetic to manipulate symbols, compose music, and create graphics if given the right rules.
-        </li>
-        <li>
-          <strong>1852</strong> — Passes away in London at age 36, leaving behind notebooks that would inspire Alan Turing and modern computing a century later.
-        </li>
-        <li>
-          <strong>1980</strong> — The U.S. Department of Defense names its new standardized programming language <strong>Ada</strong> in her honor.
-        </li>
-      </ul>
+  <!-- Welcome Section -->
+  <section id="welcome-section">
+    <div class="welcome-content">
+      <h1>Hello, I'm a Web Developer</h1>
+      <p>Building clean, responsive, and user-friendly websites.</p>
+    </div>
+  </section>
 
-      <blockquote class="quote">
-        <p>"The Analytical Engine weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves."</p>
-        <cite>— Ada Lovelace, Note A (1843)</cite>
-      </blockquote>
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>My Recent Work</h2>
+    <div class="projects-grid">
 
-      <p class="learn-more">
-        Explore more about her mathematical notes and historical impact on her 
-        <a 
-          id="tribute-link" 
-          href="https://wikipedia.org" 
-          target="_blank" 
-          rel="noopener noreferrer"
-        >Wikipedia entry</a>.
-      </p>
-    </section>
-  </main>
+      <div class="project-tile">
+        <h3>Survey Form</h3>
+        <p>A responsive feedback form designed with semantic HTML and custom CSS.</p>
+        <a href="https://github.com" target="_blank" class="project-link">View Project &rarr;</a>
+      </div>
+
+      <div class="project-tile">
+        <h3>Tribute Page</h3>
+        <p>A clean editorial layout highlighting key historical milestones.</p>
+        <a href="https://github.com" target="_blank" class="project-link">View Project &rarr;</a>
+      </div>
+
+      <div class="project-tile">
+        <h3>Technical Docs</h3>
+        <p>A structured documentation page featuring a fixed side navigation.</p>
+        <a href="https://github.com" target="_blank" class="project-link">View Project &rarr;</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact / Profile Section -->
+  <section id="contact">
+    <h2>Let's Connect</h2>
+    <p>Check out my coding journey and repositories below.</p>
+    <a id="profile-link" href="https://github.com" target="_blank" class="btn-primary">
+      Visit My GitHub Profile
+    </a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Personal Portfolio. Built with HTML &amp; CSS.</p>
+  </footer>
+
 </body>
 </html>
