@@ -70,8 +70,11 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
+          name: portfolio-site
           path: .
 
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: portfolio-site
