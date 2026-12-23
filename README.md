@@ -21,8 +21,8 @@ If the live site is not available yet, run it locally using the instructions bel
 - Filter by subject, lab, workshop or certification project.
 - Sort activity titles alphabetically.
 - Search using partial words and related topic terms. For example, try `form`, `layout`, `responsive` or `animation`.
-- Open an activity in a preview or inspect its source code where supported.
-- Open the original exercise file directly.
+- See each activity rendered directly inside its card; the preview expands on desktop hover and opens the original activity in a new tab when clicked.
+- Inspect an activity's source code using the separate **View code** action.
 
 ### Use the Learning Desk
 The Learning Desk contains short, practical notes intended to make the topics easier to revisit and share. Current notes cover:
@@ -125,6 +125,25 @@ These notes are being developed as a learning resource. When adding or correctin
 6. Verify examples in a browser before describing them as working.
 
 If you spot an error or have a useful improvement, feel free to open an issue or suggest a change.
+
+
+## Engineering and safety practices
+
+This repository is a static, browser-based learning archive. It currently has no login system, backend API, database, payment flow or AI endpoint, so security controls for those systems are outside the present scope. If those features are ever introduced, they must be designed and reviewed before release.
+
+For the current site:
+
+- Do not commit API keys, passwords, tokens or private configuration files.
+- Build interface content with DOM text nodes rather than inserting catalogue or note values as executable HTML.
+- Validate activity paths and keep previews restricted to files in the repository's local `content/` directory.
+- Render activity previews in sandboxed iframes and load them lazily to avoid starting every preview at once.
+- Keep the implementation small: standard HTML, CSS and JavaScript are sufficient for this static archive.
+- Preserve clear separation between page structure, styling, behaviour and JSON content.
+- Report meaningful loading or source-view errors instead of silently swallowing failures.
+- Check keyboard use, reduced-motion preferences and smaller screen layouts when changing the interface.
+- Review changes and test the affected behaviour before considering a task complete. A successful commit alone is not proof that the feature works in a browser.
+
+These are practical guardrails, not a claim that the project has undergone a formal security audit or a complete automated test suite.
 
 ## Current scope and next steps
 
