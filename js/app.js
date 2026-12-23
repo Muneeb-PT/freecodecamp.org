@@ -391,4 +391,5 @@ async function init() {
   }
 }
 
-init();
+// Startup is intentionally fire-and-forget; init handles its own errors.
+void init();
