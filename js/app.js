@@ -35,12 +35,27 @@ const norm = value => String(value ?? "")
   .trim();
 
 function safeActivityPath(path) {
-  if (typeof path !== "string" || !path.startsWith("content/") || path.includes("..") || path.startsWith("/") || /^[a-z]+:/i.test(path)) {
+  if (typeof path !== "string" || !path.startsWith("content/") ||
+      path.includes("..") || path.includes("\\") || path.startsWith("/") ||
+      /^[a-z]+:/i.test(path)) {
     throw new Error("The activity contains an invalid local file path.");
   }
+
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(path);
+  } catch {
+    throw new Error("The activity path contains invalid URL encoding.");
+  }
+  if (decodedPath.includes("..") || decodedPath.includes("\\") || decodedPath.startsWith("/")) {
+    throw new Error("The activity contains an invalid local file path.");
+  }
+
   const url = new URL(path, document.baseURI);
   const contentRoot = new URL("content/", document.baseURI).pathname;
-  if (url.origin !== location.origin || !url.pathname.startsWith(contentRoot)) throw new Error("Only files inside the local content folder can be previewed.");
+  if (url.origin !== location.origin || !url.pathname.startsWith(contentRoot)) {
+    throw new Error("Only files inside the local content folder can be previewed.");
+  }
   return url.href;
 }
 
@@ -230,7 +245,11 @@ async function openWork(path, which) {
   document.querySelector("#dialogMeta").textContent = item.category + " / " + item.type;
   document.querySelector("#dialogPath").textContent = path;
   document.querySelector("#openOriginal").href = safePath;
-  document.querySelector("#workFrame").src = safePath;
+  const workFrame = document.querySelector("#workFrame");
+  // Treat every archived exercise as untrusted content, even though it is hosted
+  // on the same origin as the dashboard.
+  workFrame.setAttribute("sandbox", "allow-scripts allow-forms");
+  workFrame.src = which === "preview" ? safePath : "about:blank";
   view(which);
   if (!dialog.open) dialog.showModal();
 
