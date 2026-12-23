@@ -57,3 +57,6 @@
   .card-preview:hover .preview-window iframe,.card-preview:focus-visible .preview-window iframe{top:20px;height:calc(100% - 20px)}
 }
 @media(prefers-reduced-motion:reduce){.card-preview,.activity-card{transition:none!important}}
+
+/* The expanded preview uses its own dimmed shadow backdrop. */
+.card-preview:hover::before,.card-preview:focus-visible::before{content:none}
