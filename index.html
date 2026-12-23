@@ -13,7 +13,7 @@
   <header class="topbar">
     <a class="brand" href="#overview" aria-label="Learning Archive home"><span class="brand-mark">f</span><span>learning archive</span></a>
     <div class="top-actions">
-      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search activities…" aria-label="Search activities"></label>
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Try form, grid, responsive…" aria-label="Search activities"></label>
       <button class="icon-button" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch theme">◐</button>
       <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="sideNav" aria-label="Toggle navigation">☰</button>
     </div>
@@ -23,10 +23,10 @@
     <aside class="sidebar" id="sideNav">
       <p class="side-label">WORKSPACE</p>
       <nav aria-label="Main navigation">
-        <a class="nav-link active" href="#overview">◫ <span>Overview</span></a>
+        <a class="nav-link active" href="#overview">01 <span>Overview</span></a>
         <a class="nav-link" href="#activity-library">▤ <span>Activity library</span></a>
-        <a class="nav-link" href="#certification">◇ <span>Certification</span></a>
-        <a class="nav-link" href="#notes">⌁ <span>Learning notes</span></a>
+        <a class="nav-link" href="#learning-desk">03 <span>Learning desk</span></a>
+        <a class="nav-link" href="#certification">04 <span>Milestone</span></a>
       </nav>
       <div class="sidebar-note"><span class="status-dot"></span><span>Personal learning archive<br><small>FreeCodeCamp · Responsive Web Design</small></span></div>
     </aside>
@@ -35,8 +35,8 @@
       <section class="intro" id="overview">
         <div>
           <p class="eyebrow">LEARNING LOG / 01</p>
-          <h1>Responsive Web Design</h1>
-          <p class="intro-copy">A record of the exercises, experiments and projects completed while learning the foundations of the web.</p>
+          <h1>Learn it. Build it. Understand it.</h1>
+          <p class="intro-copy">A working record of exercises, experiments, mistakes and useful explanations from my web-development learning journey. Not just finished work — the learning behind it.</p>
         </div>
         <a class="text-link" href="https://www.freecodecamp.org/learn/2022/responsive-web-design/" target="_blank" rel="noreferrer">Open freeCodeCamp ↗</a>
       </section>
@@ -55,22 +55,25 @@
         </div>
         <div class="toolbar">
           <div class="filter-group" role="group" aria-label="Filter activities">
-            <button class="filter active" data-filter="All" type="button">All</button>
+            <button class="filter active" data-filter="All" type="button">Everything</button>
             <button class="filter" data-filter="HTML5" type="button">HTML5</button>
             <button class="filter" data-filter="CSS3" type="button">CSS3</button>
-            <button class="filter" data-filter="Labs" type="button">Labs</button>
-            <button class="filter" data-filter="Workshops" type="button">Workshops</button>
-            <button class="filter" data-filter="Certification Projects" type="button">Projects</button>
+            <button class="filter" data-filter="Lab" type="button">Labs</button>
+            <button class="filter" data-filter="Workshop" type="button">Workshops</button>
+            <button class="filter" data-filter="Project" type="button">Projects</button>
           </div>
           <label class="sort-wrap">Sort
             <select id="sortSelect" aria-label="Sort activities"><option value="az">A–Z</option><option value="za">Z–A</option></select>
           </label>
         </div>
+        <p class="search-help">Try related topics: <button type="button" data-query="form">form</button>, <button type="button" data-query="layout">layout</button>, <button type="button" data-query="responsive">responsive</button>, <button type="button" data-query="animation">animation</button>.</p>
         <div class="activity-grid" id="activityGrid">
           <p class="loading-state">Loading the activity catalogue…</p>
         </div>
         <p class="empty-state" id="emptyState" hidden>No activities match that search. Try another term or clear the filter.</p>
       </section>
+
+      <section class="section learning-section" id="learning-desk"><div class="section-heading"><div><p class="eyebrow">NOTES TO LEARN FROM AND SHARE</p><h2>Learning desk</h2><p class="section-subtitle">Short, practical notes from the topics explored. This collection will grow as I learn and verify more.</p></div><span class="tag">In progress</span></div><div class="learning-grid" id="learningGrid"><p class="loading-state">Loading notes…</p></div></section>
 
       <section class="section certification" id="certification">
         <div class="section-heading"><div><p class="eyebrow">MILESTONE</p><h2>Certificate</h2></div></div>
@@ -80,7 +83,9 @@
         </div>
       </section>
 
-      <section class="section notes-section" id="notes">
+      <dialog class="work-dialog" id="workDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><div><p class="eyebrow" id="dialogMeta">ACTIVITY</p><h2 id="dialogTitle">Activity preview</h2></div><button class="icon-button" id="closeDialog" type="button" aria-label="Close">×</button></div><div class="dialog-tabs"><button class="dialog-tab active" data-view="preview" type="button">Live preview</button><button class="dialog-tab" data-view="code" type="button">Source code</button></div><div class="dialog-body"><section id="previewPanel" class="preview-panel"><iframe id="workFrame" title="Activity live preview"></iframe></section><section id="codePanel" class="code-panel" hidden><div class="code-toolbar"><div id="codeTabs" class="code-tabs"></div><button id="copyCode" class="copy-button" type="button">Copy code</button></div><pre><code id="codeOutput">Loading…</code></pre></section></div><div class="dialog-foot"><span id="dialogPath"></span><a id="openOriginal" target="_blank" rel="noreferrer">Open original ↗</a></div></dialog>
+
+      <section class="section notes-section" id="notes" hidden>
         <div class="section-heading"><div><p class="eyebrow">IN PROGRESS</p><h2>Learning notes</h2></div><span class="tag">Coming next</span></div>
         <p class="notes-copy">This space is reserved for explanations, useful examples and lessons learned from the exercises. Notes will be added after the activity catalogue is organised.</p>
       </section>
