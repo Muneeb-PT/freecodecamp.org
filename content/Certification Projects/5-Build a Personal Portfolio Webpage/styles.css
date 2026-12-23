@@ -84,6 +84,12 @@ a {
     color: white;
 }
 
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
 .nav-github {
     border: 1px solid var(--border);
     padding: 9px 17px;
@@ -103,14 +109,14 @@ a {
 ========================= */
 
 #welcome-section {
-    min-height: 100vh;
-    height: 100vh;
+    min-height: 720px;
+    height: auto;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    padding: 100px 10% 40px;
+    padding: 130px 10% 60px;
 
     position: relative;
     overflow: hidden;
@@ -481,6 +487,49 @@ a {
 
 
 /* =========================
+   ENGINEERING PRINCIPLES
+========================= */
+
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 45px;
+}
+
+.principle-card {
+    padding: 27px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.principle-index {
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: 1.7px;
+}
+
+.principle-card h3 {
+    margin-top: 15px;
+    font-size: 19px;
+}
+
+.principle-card p,
+.principles-note {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.principles-note {
+    max-width: 760px;
+    margin-top: 25px;
+    font-size: 11px;
+}
+
+
+/* =========================
    CONTACT SECTION
 ========================= */
 
@@ -536,9 +585,7 @@ footer {
     }
 
     .hero-decoration {
-        width: 250px;
-        height: 250px;
-        margin-right: 0;
+        display: none;
     }
 
     .orbit-one {
@@ -565,11 +612,11 @@ footer {
     }
 
     .nav-links {
-        gap: 13px;
+        gap: clamp(7px, 2.2vw, 13px);
     }
 
     .nav-links a {
-        font-size: 10px;
+        font-size: clamp(9px, 2.5vw, 10px);
     }
 
     .nav-github {
@@ -577,9 +624,9 @@ footer {
     }
 
     #welcome-section {
-        height: 100vh;
+        height: auto;
         min-height: 650px;
-        padding: 100px 7% 30px;
+        padding: 115px 7% 35px;
     }
 
     #welcome-section h1 {
@@ -610,7 +657,8 @@ footer {
         gap: 40px;
     }
 
-    .project-grid {
+    .project-grid,
+    .principles-grid {
         grid-template-columns: 1fr;
     }
 
@@ -624,4 +672,49 @@ footer {
         gap: 15px;
     }
 
+}
+
+
+/* =========================
+   MOTION & SMALL VIEWPORTS
+========================= */
+
+@media (max-width: 380px) {
+    #navbar {
+        padding: 0 4%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        gap: 7px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    #welcome-section h1 {
+        font-size: 49px;
+    }
+
+    .welcome-footer {
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
