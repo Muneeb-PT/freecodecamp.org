@@ -1,33 +1,137 @@
 # FreeCodeCamp Learning Archive
 
-A small, responsive archive for browsing the HTML5, CSS3 and certification-project work in this repository.
+A personal, evolving archive of my **freeCodeCamp Responsive Web Design** practice. It brings exercises, labs, workshops, certification projects and learning notes into one place.
+
+This is more than a list of completed tasks. The goal is to keep a useful record of what I tried, what I learned, and what may help another learner understand the same topics.
+
+> **Status:** In progress. Content and learning notes will be expanded as I continue learning.
+
+## Open the archive
+
+- **Live site:** https://muneeb-pt.github.io/freecodecamp.org/
+- **Repository:** https://github.com/Muneeb-PT/freecodecamp.org
+- **Learning source:** https://www.freecodecamp.org/learn/2022/responsive-web-design/
+
+If the live site is not available yet, run it locally using the instructions below.
+
+## What you can do here
+
+### Explore the activity library
+- Browse the indexed HTML5 and CSS3 activities.
+- Filter by subject, lab, workshop or certification project.
+- Sort activity titles alphabetically.
+- Search using partial words and related topic terms. For example, try `form`, `layout`, `responsive` or `animation`.
+- Open an activity in a preview or inspect its source code where supported.
+- Open the original exercise file directly.
+
+### Use the Learning Desk
+The Learning Desk contains short, practical notes intended to make the topics easier to revisit and share. Current notes cover:
+
+- HTML document structure
+- Semantic HTML
+- Forms and labels
+- The CSS box model
+- Flexbox
+- CSS Grid
+- Responsive design
+- Accessibility basics
+- Browser debugging
+
+Each note includes an explanation, a small example and something to try. These are working notes, not a claim that the topics are fully mastered.
+
+### Other interface features
+- Responsive layout for desktop and smaller screens
+- Light and dark themes
+- Keyboard-friendly navigation and a skip-to-content link
+- Certificate image link
 
 ## Run locally
-The dashboard loads its activity catalogue with `fetch()`, so use a local web server rather than opening `index.html` directly.
 
-**Python**
+The dashboard loads its catalogue and notes from JSON files with JavaScript `fetch()`. For that reason, use a local web server instead of opening `index.html` directly.
+
+### Option 1: Python
+
+From the repository root, run:
+
 ```bash
 py -m http.server 8000
 ```
-Open http://localhost:8000.
 
-Or use the VS Code Live Server extension.
+Then open:
 
-## Features
-- Activity catalogue generated from the repository's existing exercise folders
-- Search by activity title, category or type
-- Filters for HTML5, CSS3, labs, workshops and certification projects
-- A–Z / Z–A sorting
-- Responsive layout with a mobile navigation menu
-- Light/dark theme preference saved in the browser
-- Link to the original certificate image
+```text
+http://localhost:8000
+```
+
+Stop the server with `Ctrl + C`.
+
+### Option 2: VS Code
+
+Open the repository folder in Visual Studio Code, install or enable **Live Server**, then right-click `index.html` and choose **Open with Live Server**.
 
 ## Project structure
-- `content/HTML5` — HTML practice
-- `content/CSS3` — CSS practice
-- `content/Certification Projects` — five certification projects
-- `certificate` — certificate image
-- `data/activities.json` — activity catalogue
-- `css/style.css` and `js/app.js` — dashboard presentation and behaviour
 
-The exercise source files are linked directly; this dashboard does not rewrite them.
+```text
+freecodecamp-learning-archive/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── app.js
+├── data/
+│   ├── activities.json
+│   └── learning-notes.json
+├── content/
+│   ├── HTML5/
+│   ├── CSS3/
+│   └── Certification Projects/
+└── certificate/
+    └── Responsive-Web-Design.png
+```
+
+- `index.html` — page structure and interface sections
+- `css/style.css` — layout, responsive styling, themes and dialogs
+- `js/app.js` — activity loading, search, filters, sorting, previews and notes
+- `data/activities.json` — searchable activity catalogue and file paths
+- `data/learning-notes.json` — shareable topic notes and examples
+- `content/` — original exercise and project files
+- `certificate/` — certificate image
+
+## Technology used
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- JSON for the activity catalogue and learning notes
+- Git and GitHub for version control and hosting
+
+The dashboard is intentionally built with standard web technologies. A framework or backend is not required for the current scope.
+
+## How the catalogue works
+
+The dashboard reads entries from `data/activities.json`. Each entry describes an activity with its title, category, type and relative file path. The original exercise files remain in their folders; the dashboard links to them rather than replacing their source.
+
+Learning notes are stored separately in `data/learning-notes.json`, so notes can be added or improved without mixing them into the activity catalogue.
+
+## Contributing to the learning notes
+
+These notes are being developed as a learning resource. When adding or correcting a note:
+
+1. Keep the explanation clear and technically accurate.
+2. Include a small example where it helps.
+3. Explain why or when the concept is useful.
+4. Mention common mistakes when relevant.
+5. Add a practical task that lets the reader test the idea.
+6. Verify examples in a browser before describing them as working.
+
+If you spot an error or have a useful improvement, feel free to open an issue or suggest a change.
+
+## Current scope and next steps
+
+The current focus is the Responsive Web Design learning archive. Possible future additions include deeper JavaScript notes, programming and engineering topics, and carefully documented projects as those subjects are studied.
+
+The archive will grow based on real learning and tested work rather than adding sections just to make the site look bigger.
+
+---
+
+**Learning in public, one experiment at a time.**
