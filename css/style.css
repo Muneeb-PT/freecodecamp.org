@@ -26,8 +26,7 @@
 @media(prefers-reduced-motion:reduce){.skeleton-card span,.skeleton-card b,.skeleton-card i,.skeleton-card div,.preview-status{animation:none!important}.activity-card,.learning-card,.stat,.filter,.card-button,.icon-button,.csharp-certificate,.card-preview{transition:none!important;animation:none!important}.activity-card:hover,.learning-card:hover,.filter:hover,.card-button:hover,.icon-button:hover,.csharp-certificate:hover{transform:none}}
 
 
-/* Activity preview: expand over the card without moving the grid.
-   The preview link keeps its original layout height; only the visual window grows. */
+/* Activity preview: floating desktop-size zoom, anchored to its thumbnail. */
 .activity-card {
   position: relative;
   overflow: visible;
@@ -39,7 +38,7 @@
 
 .activity-card:has(.card-preview:hover),
 .activity-card:has(.card-preview:focus-visible) {
-  z-index: 5;
+  z-index: 30;
 }
 
 .card-preview {
@@ -57,56 +56,64 @@
 
 .preview-window {
   position: absolute;
-  inset: 0 auto auto 0;
+  top: 0;
+  left: 50%;
   display: block;
   width: 100%;
   height: 118px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 7px;
   background: #fff;
   box-shadow: 0 1px 3px rgba(25, 32, 20, .05);
+  transform: translateX(-50%);
   transform-origin: top center;
-  transition: height .22s ease, box-shadow .22s ease, border-color .22s ease;
+  transition: width .24s ease, height .24s ease, box-shadow .24s ease, border-color .24s ease;
 }
 
 .preview-window iframe {
   position: absolute;
   top: 20px;
   left: 0;
-  width: 100%;
-  height: calc(100% - 20px);
+  width: 160%;
+  height: 160%;
   border: 0;
   background: #fff;
+  transform: scale(.625);
+  transform-origin: top left;
   pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card-preview:hover {
-    z-index: 20;
+    z-index: 40;
   }
 
   .card-preview:hover .preview-window {
-    height: 245px;
+    width: min(50vw, 760px);
+    height: min(50vh, 480px);
     border-color: #a8bd69;
-    box-shadow: 0 12px 28px rgba(25, 32, 20, .20);
+    box-shadow: 0 16px 38px rgba(25, 32, 20, .24);
   }
 }
 
 .card-preview:focus-visible {
   outline: 2px solid #91ad45;
+  z-index: 40;
 }
 
 .card-preview:focus-visible .preview-window {
-  height: 245px;
+  width: min(50vw, 760px);
+  height: min(50vh, 480px);
   border-color: #a8bd69;
-  box-shadow: 0 12px 28px rgba(25, 32, 20, .20);
+  box-shadow: 0 16px 38px rgba(25, 32, 20, .24);
 }
 
 @media (max-width: 700px) {
   .card-preview { height: 135px; }
   .preview-window { height: 135px; }
-  .card-preview:focus-visible .preview-window { height: 135px; }
+  .preview-window iframe { width: 100%; height: calc(100% - 20px); transform: none; }
+  .card-preview:focus-visible .preview-window { width: 100%; height: 135px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
