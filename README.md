@@ -22,6 +22,8 @@ If the live site is not available yet, run it locally using the instructions bel
 - Sort activity titles alphabetically.
 - Search using partial words and related topic terms. For example, try `form`, `layout`, `responsive` or `animation`.
 - See each activity rendered directly inside its card; the preview expands on desktop hover and opens the original activity in a new tab when clicked.
+- See lightweight loading skeletons while the catalogue and notes are being fetched.
+- Browse a separate C# / .NET learning track, with the Foundational C# certificate and room for future notes and projects.
 - Inspect an activity's source code using the separate **View code** action.
 
 ### Use the Learning Desk
@@ -94,8 +96,8 @@ freecodecamp-learning-archive/
 - `js/app.js` — activity loading, search, filters, sorting, previews and notes
 - `data/activities.json` — searchable activity catalogue and file paths
 - `data/learning-notes.json` — shareable topic notes and examples
-- `content/` — original exercise and project files
-- `certificate/` — certificate image
+- `content/Responsive Web Design Curriculum/` — original HTML5, CSS3 and certification project files
+- `certificate/` — Responsive Web Design and Foundational C# certificate images
 
 ## Technology used
 
@@ -109,7 +111,7 @@ The dashboard is intentionally built with standard web technologies. A framework
 
 ## How the catalogue works
 
-The dashboard reads entries from `data/activities.json`. Each entry describes an activity with its title, category, type and relative file path. The original exercise files remain in their folders; the dashboard links to them rather than replacing their source.
+The dashboard reads entries from `data/activities.json`. Each entry describes an activity with its title, category, type and relative file path. The original exercise files remain in their curriculum folders; the dashboard links to them rather than replacing their source. The C# / .NET track is kept separate until its exercises and project files are organised.
 
 Learning notes are stored separately in `data/learning-notes.json`, so notes can be added or improved without mixing them into the activity catalogue.
 
