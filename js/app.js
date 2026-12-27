@@ -8,6 +8,7 @@ const dialog = document.querySelector("#workDialog");
 
 let activities = [];
 let notes = [];
+let csharpProjects = [];
 let activeFilter = "All";
 let currentCode = "";
 let previewObserver;
@@ -202,6 +203,67 @@ function render() {
   observePreviews();
 }
 
+
+function renderCsharp() {
+  const root = document.querySelector("#csharpGroups");
+  if (!root) return;
+  const query = norm(searchInput.value);
+  const filtered = csharpProjects.filter(item => !query ||
+    norm([item.title, item.track, item.kind, item.summary, ...(item.sources || [])].join(" ")).includes(query));
+  root.replaceChildren();
+  document.querySelector("#csharpCount").textContent = csharpProjects.length;
+
+  const groups = [...new Set(filtered.map(item => item.track))];
+  if (!filtered.length) {
+    root.append(make("p", "empty-state", "No C# activities match this search."));
+    return;
+  }
+  groups.forEach(track => {
+    const group = make("section", "csharp-group");
+    group.append(make("div", "csharp-group-heading", track));
+    const cards = make("div", "csharp-grid");
+    filtered.filter(item => item.track === track).forEach((item, index) => {
+      const card = make("article", "csharp-card");
+      const top = make("div", "csharp-card-top");
+      top.append(make("span", "tag", item.kind), make("span", "card-number", String(index + 1).padStart(2, "0")));
+      card.append(top, make("h3", "", item.title), make("p", "csharp-description", item.summary));
+      if (item.screenshot) {
+        const shot = make("a", "csharp-output");
+        shot.href = item.screenshot;
+        shot.target = "_blank";
+        shot.rel = "noopener noreferrer";
+        const img = make("img");
+        img.src = item.screenshot;
+        img.alt = "Recorded console output for " + item.title;
+        img.loading = "lazy";
+        shot.append(img, make("span", "", "View output ↗"));
+        card.append(shot);
+      } else {
+        card.append(make("p", "csharp-no-output", "No output screenshot archived yet."));
+      }
+      const links = make("div", "csharp-links");
+      (item.sources || []).forEach((source, sourceIndex) => {
+        const link = make("a", "csharp-file-link", item.sources.length > 1 ? (source.endsWith("Billing.cs") ? "Billing.cs ↗" : "Program.cs ↗") : "View C# source ↗");
+        link.href = source;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        links.append(link);
+      });
+      if (item.guide) {
+        const guide = make("a", "csharp-file-link secondary", "Exercise instructions ↗");
+        guide.href = item.guide;
+        guide.target = "_blank";
+        guide.rel = "noopener noreferrer";
+        links.append(guide);
+      }
+      card.append(links);
+      cards.append(card);
+    });
+    group.append(cards);
+    root.append(group);
+  });
+}
+
 function renderNotes() {
   learningGrid.replaceChildren();
   learningGrid.setAttribute("aria-busy", "false");
@@ -320,7 +382,7 @@ document.querySelectorAll("[data-query]").forEach(button => button.addEventListe
   document.querySelector("#activity-library").scrollIntoView({ behavior: "smooth" });
 }));
 
-searchInput.addEventListener("input", render);
+searchInput.addEventListener("input", () => { render(); renderCsharp(); });
 sortSelect.addEventListener("change", render);
 document.querySelectorAll(".dialog-tab").forEach(button => button.addEventListener("click", () => view(button.dataset.view)));
 document.querySelector("#closeDialog").addEventListener("click", () => dialog.close());
@@ -370,23 +432,28 @@ document.addEventListener("keydown", event => {
 
 async function init() {
   try {
-    const [activityResponse, notesResponse] = await Promise.all([
+    const [activityResponse, notesResponse, csharpResponse] = await Promise.all([
       fetch("data/activities.json"),
-      fetch("data/learning-notes.json")
+      fetch("data/learning-notes.json"),
+      fetch("data/csharp-projects.json")
     ]);
-    if (!activityResponse.ok || !notesResponse.ok) throw new Error("Archive data could not be loaded. Check the JSON files and local server.");
+    if (!activityResponse.ok || !notesResponse.ok || !csharpResponse.ok) throw new Error("Archive data could not be loaded. Check the JSON files and local server.");
     activities = await activityResponse.json();
     notes = await notesResponse.json();
+    csharpProjects = await csharpResponse.json();
     document.querySelector("#htmlCount").textContent = activities.filter(item => item.category === "HTML5").length;
     document.querySelector("#cssCount").textContent = activities.filter(item => item.category === "CSS3").length;
     document.querySelector("#projectCount").textContent = activities.filter(item => item.category === "Certification Projects").length;
     document.querySelector("#totalCount").textContent = activities.length;
     render();
     renderNotes();
+    renderCsharp();
   } catch (error) {
     grid.replaceChildren(make("p", "loading-state", "The archive could not load its data. Run it through a local web server, then refresh."));
     learningGrid.replaceChildren(make("p", "loading-state", "Learning notes are unavailable. Check the data file and refresh."));
     learningGrid.setAttribute("aria-busy", "false");
+    const csharpRoot = document.querySelector("#csharpGroups");
+    if (csharpRoot) csharpRoot.replaceChildren(make("p", "loading-state", "C# activities could not be loaded. Check data/csharp-projects.json."));
     resultCount.textContent = "Catalogue unavailable";
     console.error("Archive initialisation failed:", error);
   }
