@@ -26,20 +26,28 @@
 @media(prefers-reduced-motion:reduce){.skeleton-card span,.skeleton-card b,.skeleton-card i,.skeleton-card div,.preview-status{animation:none!important}.activity-card,.learning-card,.stat,.filter,.card-button,.icon-button,.csharp-certificate,.card-preview{transition:none!important;animation:none!important}.activity-card:hover,.learning-card:hover,.filter:hover,.card-button:hover,.icon-button:hover,.csharp-certificate:hover{transform:none}}
 
 
-/* Simple, stable activity preview
-   The preview stays inside its card. Hover only changes its border and shadow;
-   it never resizes, moves, or overlays neighbouring content. */
-.activity-card,
-.activity-card:hover,
+/* Activity preview: expand over the card without moving the grid.
+   The preview link keeps its original layout height; only the visual window grows. */
+.activity-card {
+  position: relative;
+  overflow: visible;
+}
+
+.activity-card:hover {
+  transform: none;
+}
+
 .activity-card:has(.card-preview:hover),
 .activity-card:has(.card-preview:focus-visible) {
-  transform: none;
+  z-index: 5;
 }
 
 .card-preview {
   display: block;
   position: relative;
+  z-index: 1;
   width: 100%;
+  height: 118px;
   margin: 0 0 13px;
   color: inherit;
   text-decoration: none;
@@ -48,7 +56,8 @@
 }
 
 .preview-window {
-  position: relative;
+  position: absolute;
+  inset: 0 auto auto 0;
   display: block;
   width: 100%;
   height: 118px;
@@ -56,18 +65,9 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   background: #fff;
-  box-shadow: none;
-  transition: border-color .16s ease, box-shadow .16s ease;
-}
-
-.card-preview:hover .preview-window,
-.card-preview:focus-visible .preview-window {
-  border-color: #a8bd69;
-  box-shadow: 0 3px 10px rgba(25, 32, 20, .08);
-}
-
-.card-preview:focus-visible {
-  outline: 2px solid #91ad45;
+  box-shadow: 0 1px 3px rgba(25, 32, 20, .05);
+  transform-origin: top center;
+  transition: height .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
 
 .preview-window iframe {
@@ -81,8 +81,32 @@
   pointer-events: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .card-preview:hover {
+    z-index: 20;
+  }
+
+  .card-preview:hover .preview-window {
+    height: 245px;
+    border-color: #a8bd69;
+    box-shadow: 0 12px 28px rgba(25, 32, 20, .20);
+  }
+}
+
+.card-preview:focus-visible {
+  outline: 2px solid #91ad45;
+}
+
+.card-preview:focus-visible .preview-window {
+  height: 245px;
+  border-color: #a8bd69;
+  box-shadow: 0 12px 28px rgba(25, 32, 20, .20);
+}
+
 @media (max-width: 700px) {
+  .card-preview { height: 135px; }
   .preview-window { height: 135px; }
+  .card-preview:focus-visible .preview-window { height: 135px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
