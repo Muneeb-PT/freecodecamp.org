@@ -39,12 +39,17 @@ jobs:
               "css/style.css",
               "js/app.js",
               "data/activities.json",
+              "data/csharp-projects.json",
+              "data/learning-notes.json",
               "certificate/Responsive-Web-Design.png",
           ]
 
           missing = [item for item in required if not (root / item).is_file()]
           if missing:
               raise SystemExit("Missing required website files: " + ", ".join(missing))
+
+          for json_path in root.rglob("*.json"):
+              json.loads(json_path.read_text(encoding="utf-8"))
 
           activities = json.loads((root / "data/activities.json").read_text(encoding="utf-8"))
           if not isinstance(activities, list) or not activities:
@@ -61,7 +66,28 @@ jobs:
                   + ", ".join(missing_activity_files)
               )
 
-          print(f"Validation passed: {len(activities)} activities and all linked files exist.")
+          csharp_projects = json.loads(
+              (root / "data/csharp-projects.json").read_text(encoding="utf-8")
+          )
+          missing_csharp_files = []
+          for project in csharp_projects:
+              for field in ("sources", "screenshot", "guide"):
+                  value = project.get(field)
+                  paths = value if isinstance(value, list) else ([value] if value else [])
+                  for path in paths:
+                      if not (root / path).is_file():
+                          missing_csharp_files.append(path)
+          if missing_csharp_files:
+              raise SystemExit(
+                  "C# project files missing from repository: "
+                  + ", ".join(missing_csharp_files)
+              )
+
+          print(
+              "Validation passed: "
+              f"{len(activities)} activities and "
+              f"{len(csharp_projects)} C# projects have valid JSON and linked files."
+          )
           PY
 
       - name: Configure GitHub Pages
