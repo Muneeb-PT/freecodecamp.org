@@ -26,196 +26,65 @@
 @media(prefers-reduced-motion:reduce){.skeleton-card span,.skeleton-card b,.skeleton-card i,.skeleton-card div,.preview-status{animation:none!important}.activity-card,.learning-card,.stat,.filter,.card-button,.icon-button,.csharp-certificate,.card-preview{transition:none!important;animation:none!important}.activity-card:hover,.learning-card:hover,.filter:hover,.card-button:hover,.icon-button:hover,.csharp-certificate:hover{transform:none}}
 
 
-/* Stable activity preview interaction
-   Keep the preview in its card: fixed-position hover expansion caused
-   pointer loss, sudden jumps and an uncomfortable overlay. */
-.card-preview{
-  position:relative;
-  z-index:1;
-  margin:0 0 13px;
-  padding:0;
-  border:0;
-  border-radius:6px;
-  box-shadow:none;
-  transform:none;
-  transition:color .18s ease;
-}
-.card-preview:hover,
-.card-preview:focus-visible{
-  position:relative;
-  inset:auto;
-  width:auto;
-  height:auto;
-  min-width:0;
-  max-width:none;
-  max-height:none;
-  margin:0 0 13px;
-  padding:0;
-  display:block;
-  flex-direction:initial;
-  border:0;
-  border-radius:6px;
-  background:transparent;
-  box-shadow:none;
-  transform:none;
-  z-index:1;
-}
-.card-preview:hover::before,
-.card-preview:focus-visible::before{content:none;display:none}
-.preview-window{
-  height:118px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:6px;
-  background:#fff;
-  transition:border-color .2s ease,box-shadow .2s ease;
-}
-.card-preview:hover .preview-window,
-.card-preview:focus-visible .preview-window{
-  height:118px;
-  flex:none;
-  border-color:#a8bd69;
-  box-shadow:0 5px 16px rgba(25,32,20,.10);
-}
-.preview-window iframe{
-  transition:filter .2s ease;
-}
-.card-preview:hover .preview-window iframe,
-.card-preview:focus-visible .preview-window iframe{
-  top:20px;
-  height:calc(100% - 20px);
-  filter:saturate(1.04);
-}
-.card-preview:hover .preview-chrome,
-.card-preview:focus-visible .preview-chrome{
-  height:20px;
-  padding:0 8px;
-  gap:5px;
-}
-.card-preview:hover .preview-chrome i,
-.card-preview:focus-visible .preview-chrome i{width:6px;height:6px}
-.card-preview:hover .preview-chrome b,
-.card-preview:focus-visible .preview-chrome b{font-size:8px}
-.card-preview:hover .preview-status,
-.card-preview:focus-visible .preview-status{top:20px}
-.card-preview:focus-visible{outline:2px solid #91ad45;outline-offset:3px}
-@media(max-width:700px){
-  .preview-window{height:135px}
-  .card-preview:hover .preview-window,
-  .card-preview:focus-visible .preview-window{height:135px}
-  .card-preview:hover .preview-chrome,
-  .card-preview:focus-visible .preview-chrome{height:20px;padding:0 8px;gap:5px}
-  .card-preview:hover .preview-window iframe,
-  .card-preview:focus-visible .preview-window iframe{top:20px;height:calc(100% - 20px)}
-}
-@media(prefers-reduced-motion:reduce){
-  .preview-window,.preview-window iframe,.card-preview{transition:none!important}
-}
-
-
-/* Activity previews: stable in-card hover, with no viewport repositioning. */
-.activity-card:hover{transform:none}
+/* Simple, stable activity preview
+   The preview stays inside its card. Hover only changes its border and shadow;
+   it never resizes, moves, or overlays neighbouring content. */
+.activity-card,
+.activity-card:hover,
 .activity-card:has(.card-preview:hover),
-.activity-card:has(.card-preview:focus-visible){transform:none;border-color:var(--line)}
-.card-preview{
-  display:block;
-  position:relative;
-  z-index:1;
-  width:100%;
-  height:auto;
-  margin:0 0 13px;
-  padding:0;
-  color:var(--ink);
-  text-decoration:none;
-  border:0;
-  border-radius:6px;
-  background:transparent;
-  box-shadow:none;
-  transform:none;
-  transition:none;
-  outline-offset:4px;
+.activity-card:has(.card-preview:focus-visible) {
+  transform: none;
 }
-.card-preview:hover,
-.card-preview:focus-visible{
-  position:relative;
-  inset:auto;
-  left:auto;
-  top:auto;
-  width:100%;
-  height:auto;
-  min-width:0;
-  max-width:none;
-  max-height:none;
-  margin:0 0 13px;
-  padding:0;
-  display:block;
-  border:0;
-  border-radius:6px;
-  background:transparent;
-  box-shadow:none;
-  transform:none;
-  z-index:1;
+
+.card-preview {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin: 0 0 13px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+  outline-offset: 3px;
 }
-.card-preview::before,
-.card-preview:hover::before,
-.card-preview:focus-visible::before{content:none!important;display:none!important}
-.preview-window{
-  display:block;
-  position:relative;
-  width:100%;
-  height:118px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:6px;
-  background:#fff;
-  box-shadow:none;
-  transition:border-color .16s ease,box-shadow .16s ease;
+
+.preview-window {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 118px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
 }
+
 .card-preview:hover .preview-window,
-.card-preview:focus-visible .preview-window{
-  height:118px;
-  min-height:0;
-  flex:none;
-  border-color:#a8bd69;
-  box-shadow:0 3px 10px rgba(25,32,20,.08);
+.card-preview:focus-visible .preview-window {
+  border-color: #a8bd69;
+  box-shadow: 0 3px 10px rgba(25, 32, 20, .08);
 }
-.preview-chrome{
-  height:20px;
-  display:flex;
-  align-items:center;
-  gap:5px;
-  padding:0 8px;
-  background:#eef0eb;
-  border-bottom:1px solid #dfe2da;
-  position:relative;
-  z-index:2;
+
+.card-preview:focus-visible {
+  outline: 2px solid #91ad45;
 }
-.preview-chrome i{width:6px;height:6px;flex:none;border-radius:50%;background:#aab0a4}
-.preview-chrome b{font-size:8px;font-weight:550;color:#60665c;margin-left:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.preview-window iframe{
-  position:absolute;
-  top:20px;
-  left:0;
-  width:100%;
-  height:calc(100% - 20px);
-  border:0;
-  background:#fff;
-  pointer-events:none;
+
+.preview-window iframe {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 20px);
+  border: 0;
+  background: #fff;
+  pointer-events: none;
 }
-.card-preview:hover .preview-chrome,
-.card-preview:focus-visible .preview-chrome{height:20px;padding:0 8px;gap:5px}
-.card-preview:hover .preview-chrome i,
-.card-preview:focus-visible .preview-chrome i{width:6px;height:6px}
-.card-preview:hover .preview-chrome b,
-.card-preview:focus-visible .preview-chrome b{font-size:8px}
-.card-preview:hover .preview-window iframe,
-.card-preview:focus-visible .preview-window iframe{top:20px;height:calc(100% - 20px)}
-.card-preview:focus-visible{outline:2px solid #91ad45;outline-offset:3px}
-@media(max-width:700px){
-  .preview-window{height:135px}
-  .card-preview:hover .preview-window,
-  .card-preview:focus-visible .preview-window{height:135px}
-  .card-preview:hover .preview-window iframe,
-  .card-preview:focus-visible .preview-window iframe{top:20px;height:calc(100% - 20px)}
+
+@media (max-width: 700px) {
+  .preview-window { height: 135px; }
 }
-@media(prefers-reduced-motion:reduce){.preview-window{transition:none!important}}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-window { transition: none; }
+}
