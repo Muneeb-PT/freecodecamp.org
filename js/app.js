@@ -204,14 +204,16 @@ function render() {
 }
 
 
-function csharpAssetUrl(path) {
-  // Encode each path segment so characters such as # in "C#" are not
-  // interpreted as URL fragments. Decode first to avoid double-encoding %20.
+function csharpAssetUrl(path, raw = false) {
+  // Use GitHub's file endpoints for archived C# files. This avoids GitHub
+  // Pages/Jekyll path handling issues with spaces and the "#" in "C#".
   const encoded = String(path).split("/").map(segment => {
     try { return encodeURIComponent(decodeURIComponent(segment)); }
     catch { return encodeURIComponent(segment); }
   }).join("/");
-  return new URL(encoded, document.baseURI).href;
+  const host = raw ? "https://raw.githubusercontent.com" : "https://github.com";
+  const suffix = raw ? "main/" : "blob/main/";
+  return host + "/Muneeb-PT/freecodecamp.org/" + suffix + encoded;
 }
 
 function renderCsharp() {
@@ -239,7 +241,7 @@ function renderCsharp() {
       card.append(top, make("h3", "", item.title), make("p", "csharp-description", item.summary));
       if (item.screenshot) {
         const shot = make("a", "csharp-output");
-        shot.href = csharpAssetUrl(item.screenshot);
+        shot.href = csharpAssetUrl(item.screenshot, true);
         shot.target = "_blank";
         shot.rel = "noopener noreferrer";
         const img = make("img");
