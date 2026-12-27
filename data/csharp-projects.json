@@ -1,0 +1,144 @@
+[
+  {
+    "track": "01 · Write Your First Code Using C#",
+    "kind": "Challenge",
+    "title": "Challenge 1",
+    "summary": "Foundational C# challenge with the saved console output.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Challenge/Challenge 1/Project.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Challenge/Challenge 1/output.png"
+  },
+  {
+    "track": "01 · Write Your First Code Using C#",
+    "kind": "Challenge",
+    "title": "Challenge 2",
+    "summary": "Foundational C# challenge with the saved console output.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Challenge/Challenge 2/Project.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Challenge/Challenge 2/output.png"
+  },
+  {
+    "track": "01 · Write Your First Code Using C#",
+    "kind": "Challenge",
+    "title": "Challenge 3",
+    "summary": "Foundational C# challenge with the saved console output.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Challenge/Challenge 3/Project.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Challenge/Challenge 3/output.png"
+  },
+  {
+    "track": "01 · Write Your First Code Using C#",
+    "kind": "Exercise",
+    "title": "Exercise 1",
+    "summary": "Practice exercise and its recorded console output.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Exercise/Exercise 1/Project.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Exercise/Exercise 1/output.png"
+  },
+  {
+    "track": "01 · Write Your First Code Using C#",
+    "kind": "Exercise",
+    "title": "Exercise 2",
+    "summary": "Practice exercise and its recorded console output.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Exercise/Exercise 2/Project.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Exercise/Exercise 2/output.png"
+  },
+  {
+    "track": "01 · Write Your First Code Using C#",
+    "kind": "Exercise",
+    "title": "Exercise 3",
+    "summary": "Practice exercise and its recorded console output.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Exercise/Exercise 3/Project.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Exercise/Exercise 3/output.png"
+  },
+  {
+    "track": "01 · Write Your First Code Using C#",
+    "kind": "Exercise",
+    "title": "Exercise 4",
+    "summary": "Practice exercise and its recorded console output.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Exercise/Exercise 4/Project.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/1-Write Your First Cde Using C#/Exercise/Exercise 4/output.png"
+  },
+  {
+    "track": "02 · Create and Run a Simple C# Console Application",
+    "kind": "Exercise",
+    "title": "Exercise 1 · Hello World",
+    "summary": "Create and run a basic C# console application.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/1-Exercise/Program.cs"
+    ]
+  },
+  {
+    "track": "02 · Create and Run a Simple C# Console Application",
+    "kind": "Exercise",
+    "title": "Exercise 2",
+    "summary": "Console application exercise with saved output.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/2-Exercise/Project.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/2-Exercise/output.png"
+  },
+  {
+    "track": "02 · Create and Run a Simple C# Console Application",
+    "kind": "Exercise",
+    "title": "Exercise 3",
+    "summary": "Console application exercise with saved output.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/3-Exercise/Project.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/3-Exercise/output.png"
+  },
+  {
+    "track": "03 · Microsoft Learn · C# programming labs",
+    "kind": "Lab",
+    "title": "Create a Guess the Number Game",
+    "summary": "Build an interactive number-guessing console game.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Labfiles/06-create-guess-the-number-game/Program.cs"
+    ],
+    "guide": "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Instructions/Exercises/06-create-guess-the-number-game.md"
+  },
+  {
+    "track": "03 · Microsoft Learn · C# programming labs",
+    "kind": "Lab",
+    "title": "Create a Leaderboard",
+    "summary": "Work with collections and organize player scores.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Labfiles/07-create-a-leaderboard/Program.cs"
+    ],
+    "guide": "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Instructions/Exercises/07-create-a-leaderboard.md"
+  },
+  {
+    "track": "03 · Microsoft Learn · C# programming labs",
+    "kind": "Lab",
+    "title": "Create a Billing Calculator",
+    "summary": "Build a billing calculator using multiple C# source files.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Labfiles/08-create-a-billing-calculator/Program.cs",
+      "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Labfiles/08-create-a-billing-calculator/Billing.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Labfiles/08-create-a-billing-calculator/output%20.png",
+    "guide": "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Instructions/Exercises/08-create-a-billing-calculator.md"
+  },
+  {
+    "track": "03 · Microsoft Learn · C# programming labs",
+    "kind": "Lab",
+    "title": "Create a Log File Viewer",
+    "summary": "Read and filter entries from a text-based log file.",
+    "sources": [
+      "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Labfiles/09-create-a-log-file-viewer/Program.cs"
+    ],
+    "screenshot": "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Labfiles/09-create-a-log-file-viewer/output.png",
+    "guide": "content/Free Foundational C# with Microsoft Certification/2-Create and Run Simple C# Console Application/Exercise/mslearn-csharp-programming/Instructions/Exercises/09-create-a-log-file-viewer.md"
+  }
+]
