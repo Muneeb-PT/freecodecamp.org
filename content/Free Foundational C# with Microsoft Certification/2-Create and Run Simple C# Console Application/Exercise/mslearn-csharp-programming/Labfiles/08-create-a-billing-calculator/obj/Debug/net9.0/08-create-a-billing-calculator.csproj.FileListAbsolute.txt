@@ -1,0 +1,15 @@
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\bin\Debug\net9.0\08-create-a-billing-calculator.exe
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\bin\Debug\net9.0\08-create-a-billing-calculator.deps.json
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\bin\Debug\net9.0\08-create-a-billing-calculator.runtimeconfig.json
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\bin\Debug\net9.0\08-create-a-billing-calculator.dll
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\bin\Debug\net9.0\08-create-a-billing-calculator.pdb
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\obj\Debug\net9.0\08-create-a-billing-calculator.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\obj\Debug\net9.0\08-create-a-billing-calculator.AssemblyInfoInputs.cache
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\obj\Debug\net9.0\08-create-a-billing-calculator.AssemblyInfo.cs
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\obj\Debug\net9.0\08-create-a-billing-calculator.csproj.CoreCompileInputs.cache
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\obj\Debug\net9.0\08-create-a-billing-calculator.sourcelink.json
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\obj\Debug\net9.0\08-create-a-billing-calculator.dll
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\obj\Debug\net9.0\refint\08-create-a-billing-calculator.dll
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\obj\Debug\net9.0\08-create-a-billing-calculator.pdb
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\obj\Debug\net9.0\08-create-a-billing-calculator.genruntimeconfig.cache
+C:\Users\MOHAMMED MUNEEB PT\OneDrive\Desktop\Project\mslearn-csharp-programming\Labfiles\08-create-a-billing-calculator\obj\Debug\net9.0\ref\08-create-a-billing-calculator.dll
