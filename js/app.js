@@ -204,6 +204,16 @@ function render() {
 }
 
 
+function csharpAssetUrl(path) {
+  // Encode each path segment so characters such as # in "C#" are not
+  // interpreted as URL fragments. Decode first to avoid double-encoding %20.
+  const encoded = String(path).split("/").map(segment => {
+    try { return encodeURIComponent(decodeURIComponent(segment)); }
+    catch { return encodeURIComponent(segment); }
+  }).join("/");
+  return new URL(encoded, document.baseURI).href;
+}
+
 function renderCsharp() {
   const root = document.querySelector("#csharpGroups");
   if (!root) return;
@@ -229,11 +239,11 @@ function renderCsharp() {
       card.append(top, make("h3", "", item.title), make("p", "csharp-description", item.summary));
       if (item.screenshot) {
         const shot = make("a", "csharp-output");
-        shot.href = item.screenshot;
+        shot.href = csharpAssetUrl(item.screenshot);
         shot.target = "_blank";
         shot.rel = "noopener noreferrer";
         const img = make("img");
-        img.src = item.screenshot;
+        img.src = csharpAssetUrl(item.screenshot);
         img.alt = "Recorded console output for " + item.title;
         img.loading = "lazy";
         shot.append(img, make("span", "", "View output ↗"));
@@ -244,14 +254,14 @@ function renderCsharp() {
       const links = make("div", "csharp-links");
       (item.sources || []).forEach((source, sourceIndex) => {
         const link = make("a", "csharp-file-link", item.sources.length > 1 ? (source.endsWith("Billing.cs") ? "Billing.cs ↗" : "Program.cs ↗") : "View C# source ↗");
-        link.href = source;
+        link.href = csharpAssetUrl(source);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         links.append(link);
       });
       if (item.guide) {
         const guide = make("a", "csharp-file-link secondary", "Exercise instructions ↗");
-        guide.href = item.guide;
+        guide.href = csharpAssetUrl(item.guide);
         guide.target = "_blank";
         guide.rel = "noopener noreferrer";
         links.append(guide);
