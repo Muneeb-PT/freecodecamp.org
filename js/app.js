@@ -189,12 +189,10 @@ function render() {
       b.rank - a.rank || a.title.localeCompare(b.title));
 
   grid.replaceChildren();
-  const previews = [];
   shown.forEach((item, index) => {
     try {
       const built = buildActivityCard(item, index);
       grid.append(built.card);
-      previews.push(built.preview);
     } catch (error) {
       console.error("Could not render activity:", item.title, error);
     }
@@ -206,6 +204,7 @@ function render() {
 
 function renderNotes() {
   learningGrid.replaceChildren();
+  learningGrid.setAttribute("aria-busy", "false");
   notes.forEach((note, index) => {
     const card = make("article", "learning-card");
     const top = make("div", "note-top");
@@ -386,6 +385,8 @@ async function init() {
     renderNotes();
   } catch (error) {
     grid.replaceChildren(make("p", "loading-state", "The archive could not load its data. Run it through a local web server, then refresh."));
+    learningGrid.replaceChildren(make("p", "loading-state", "Learning notes are unavailable. Check the data file and refresh."));
+    learningGrid.setAttribute("aria-busy", "false");
     resultCount.textContent = "Catalogue unavailable";
     console.error("Archive initialisation failed:", error);
   }
