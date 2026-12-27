@@ -119,3 +119,24 @@
 @media (prefers-reduced-motion: reduce) {
   .preview-window { transition: none; }
 }
+
+/* C# archive track — shares the existing dashboard visual system. */
+.csharp-track{padding:25px;background:var(--surface);border:1px solid var(--line);border-radius:9px}
+.csharp-summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 15px;margin:18px 0 22px;background:var(--bg);border:1px solid var(--line);border-radius:7px}
+.csharp-summary>div{display:flex;align-items:baseline;gap:9px}.csharp-summary strong{font-size:25px;letter-spacing:-.04em}.csharp-summary span{font-size:11px;color:var(--muted)}
+.csharp-groups{display:grid;gap:28px}.csharp-group-heading{font-size:12px;font-weight:750;letter-spacing:.04em;margin-bottom:11px;color:var(--muted)}
+.csharp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.csharp-card{min-width:0;padding:15px;background:var(--bg);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column}
+.csharp-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.csharp-card h3{font-size:14px;line-height:1.35;margin:0 0 6px}.csharp-description{font-size:11px;color:var(--muted);margin:0 0 12px}
+.csharp-output{display:block;margin:0 0 12px;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface);text-decoration:none}
+.csharp-output img{display:block;width:100%;max-height:190px;object-fit:contain;object-position:left top}
+.csharp-output span{display:block;padding:6px 9px;font-size:10px;color:var(--muted);border-top:1px solid var(--line)}
+.csharp-no-output{font-size:10px;color:var(--muted);padding:11px;border:1px dashed var(--line);border-radius:5px;margin:0 0 12px}
+.csharp-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:8px}
+.csharp-file-link{font-size:10px;font-weight:650;text-decoration:none;padding:7px 9px;border-radius:5px;background:var(--sidebar);color:#fff}
+.csharp-file-link:hover{opacity:.85}.csharp-file-link.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.csharp-certificate{margin-top:22px;display:flex;align-items:center;gap:18px;max-width:520px;padding:12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.csharp-certificate:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.csharp-certificate img{width:116px;height:82px;object-fit:cover;object-position:top;border-radius:4px;background:var(--bg)}.csharp-certificate span{display:grid;gap:5px}.csharp-certificate small{color:var(--muted)}
+body.dark .csharp-summary{background:#1b201a}
+@media(max-width:700px){.csharp-track{padding:18px}.csharp-grid{grid-template-columns:1fr}.csharp-summary{align-items:flex-start;flex-direction:column}.csharp-certificate{max-width:100%}}
